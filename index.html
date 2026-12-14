@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Курс агента UEFA PAP</title>
 <link rel="artifact-thumbnail" href="thumb.png">
-<meta name="claude:search" content="Интерактивный 13-недельный курс футбольного агента по модели UEFA Player Agent Programme: уроки по неделям, сессии и мастер-классы с чекбоксами заданий. Отмечаешь выполненное, пишешь заметки к каждому уроку, копируешь шаблоны и готовые промпты для симуляций, ведёшь портфель, аттестацию, нетворкинг и ключевые даты. Тёмная шапка с лаймовыми столбиками прогресса по неделям, как табло. Похоже на учебный трекер или course player.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0D1014">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Курс агента">
+<meta name="claude:search" content="Интерактивный 13-недельный курс футбольного агента по модели UEFA Player Agent Programme: уроки по неделям, сессии и мастер-классы с чекбоксами заданий. Отмечаешь выполненное, пишешь заметки к каждому уроку, копируешь шаблоны и готовые промпты для симуляций, ведёшь портфель, аттестацию, нетворкинг и ключевые даты. На сайте у каждого свой вход и прогресс в облаке, курс ставится на телефон как приложение. Тёмная шапка с лаймовыми столбиками прогресса по неделям, как табло. Похоже на учебный трекер или course player.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -146,6 +153,9 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding
 textarea.imp{min-height:90px;font-size:14px}
 .pc details{border-top:1px solid var(--line);padding:8px 0}.pc summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600}.pc summary::-webkit-details-marker{display:none}.pc summary::after{content:'▾';color:var(--mut)}.pc details[open] summary::after{content:'▴'}
 .dl{display:grid;gap:0}.dl div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line)}.dl div:first-child{border-top:0}.dl b{font:700 17px 'Roboto Condensed',Arial,sans-serif}.dl .past{opacity:.5}
+.lf label{display:block;margin:14px 0 6px;font-weight:600;font-size:15px}
+.lf input{width:100%;max-width:440px;font:16px Inter,system-ui,sans-serif;min-height:48px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.lnk{background:none;border:0;color:var(--acc);text-decoration:underline;text-underline-offset:2px;padding:10px 4px;font:inherit;cursor:pointer}
 .lk{margin:0;padding-left:18px}.lk li{margin:6px 0}
 .np{white-space:pre-wrap;font-size:15px;color:var(--ink);margin:6px 0 0;max-height:12em;overflow:auto}
 .cards{display:grid;gap:10px}
@@ -170,6 +180,7 @@ textarea.imp{min-height:90px;font-size:14px}
    </div>
    <div class="now" id="now"></div>
    <div class="sync" id="sync">Загрузка прогресса…</div>
+   <div class="sync" id="acct"></div>
   </div>
   <div>
    <div class="strip" id="strip"></div>
@@ -295,8 +306,8 @@ const W=[
   'Регистрация и трансферные окна',
   'Международный трансферный сертификат (ITC)']],
  ['Практика · вс','',[
-  'Свой кейс: история ухода брата из «Динамо Минск» как разбор — какие пункты регламента сработали и почему']]],
- crit:'Разбор случая брата — в портфель.'},
+  'Свой кейс: семейная история ухода из «Динамо Минск» как разбор — какие пункты регламента сработали и почему']]],
+ crit:'Разбор кейса «Динамо Минск» — в портфель.'},
 {t:'Трансферы, компенсации, этика',g:'Блок 2',h:8,res:'Регламенты агентов, статус игроков, трансферы; этика',
  lead:'Деньги, которые идут клубам за воспитание игрока, и правила, которые защищают игрока от агента.',
  secs:[
@@ -466,7 +477,7 @@ const MK={
  out:'5 тезисов и 1 действие по каждому источнику и кейсу; список «3 идеи из других индустрий».'}
 };
 
-const PF=[['Карта экосистемы Польши и Беларуси',[1],['w1-1-']],['10 досье на клубы',[3,4],['w3-2-','w4-0-','w4-1-0']],['Шаблон скаут-отчёта + 5 отчётов',[5],['w5-3-3','w5-3-4','w5-3-5','w5-3-6','w5-3-7','w5-3-8']],['План карьеры игрока',[5],['w5-3-9']],['Разбор случая брата + 3 разбора трансферов + чек-лист трансфера',[6,8],['w6-3-0','w8-0-1','w8-0-2','w8-0-3','w8-0-4']],['5 разборов переговоров',[9],['w9-1-']],['Финплан игрока + модель своего бизнеса',[9],['w9-3-0','w9-3-1','w9-3-2','w9-3-3']],['CRM: 30 игроков, 10 клубов, контакты',[10,12],['w10-1-0','w10-1-1','w10-1-2','w12-0-']],['Перечень услуг',[11],['w11-1-0']],['Аудит имиджа + карта спонсоров',[13],['w13-2-0','w13-2-1','w13-2-2']],['Тезисы обоих мастер-классов',[8,11],['mk1-','mk2-']]];
+const PF=[['Карта экосистемы Польши и Беларуси',[1],['w1-1-']],['10 досье на клубы',[3,4],['w3-2-','w4-0-','w4-1-0']],['Шаблон скаут-отчёта + 5 отчётов',[5],['w5-3-3','w5-3-4','w5-3-5','w5-3-6','w5-3-7','w5-3-8']],['План карьеры игрока',[5],['w5-3-9']],['Разбор кейса «Динамо Минск» + 3 разбора трансферов + чек-лист трансфера',[6,8],['w6-3-0','w8-0-1','w8-0-2','w8-0-3','w8-0-4']],['5 разборов переговоров',[9],['w9-1-']],['Финплан игрока + модель своего бизнеса',[9],['w9-3-0','w9-3-1','w9-3-2','w9-3-3']],['CRM: 30 игроков, 10 клубов, контакты',[10,12],['w10-1-0','w10-1-1','w10-1-2','w12-0-']],['Перечень услуг',[11],['w11-1-0']],['Аудит имиджа + карта спонсоров',[13],['w13-2-0','w13-2-1','w13-2-2']],['Тезисы обоих мастер-классов',[8,11],['mk1-','mk2-']]];
 const pfIds=i=>ALL.filter(id=>PF[i][2].some(p=>p.endsWith('-')?id.startsWith(p):id===p));
 
 const OUT=[['Экосистема футбола и governance','Блок 1',[1,2,3,4]],['Управление игроком и его благополучие','Сессия 1 (день 3), Сессия 3',[5,13]],['Налоги, бюджет, финансовое планирование','Сессия 2 (день 3)',[9]],['Регламенты агентов, статус игроков, трансферы','Блок 2',[6,7,8]],['Технологии, данные и статистика','Сессия 1 (день 2), Блок 3',[5,10]],['Операционный, коммерческий и тайм-менеджмент','Блок 3',[11,12]],['Переговоры','Сессия 2 (дни 1–2)',[9]],['Этика профессии','Блок 2, Сессия 3',[7,13]]];
@@ -591,8 +602,8 @@ Ekwiwalent za wyszkolenie (внутренний переход): годы рег
 Сколько откладываю в месяц: …   Куда: …
 Бонусы: как трачу (правило: не больше …%)
 После карьеры: образование, вторая профессия, накопления к 35 годам`],
-['Приглашение в LinkedIn','нетворкинг',`PL: Dzień dobry, [imię]! Przygotowałem krótką analizę [transferu / sytuacji kadrowej] [klubu] — chętnie się nią podzielę. Zajmuję się skautingiem i analizą zawodników z Polski i Białorusi. Pozdrawiam, Kiryl
-EN: Hi [name], I put together a short analysis of [club]'s [transfer / squad situation] and would be happy to share it. I work on scouting and player analysis in Poland and Belarus. Best, Kiryl
+['Приглашение в LinkedIn','нетворкинг',`PL: Dzień dobry, [imię]! Przygotowałem krótką analizę [transferu / sytuacji kadrowej] [klubu] — chętnie się nią podzielę. Zajmuję się skautingiem i analizą zawodników z Polski i Białorusi. Pozdrawiam, [imię]
+EN: Hi [name], I put together a short analysis of [club]'s [transfer / squad situation] and would be happy to share it. I work on scouting and player analysis in Poland and Belarus. Best, [name]
 Правило: польза в первом сообщении, никаких просьб, без вложений — сначала спроси, удобно ли прислать.`]];
 
 /* ids stay stable: a section keeps its original index (or an explicit key in s[3]); new items carry their own id {i,t} */
@@ -601,9 +612,12 @@ const mkIds=(list,pre,w)=>{let k=0;list.forEach(s=>{const key=s[3]!==undefined?s
 W.forEach((w,i)=>{w.n=i+1;w.ids=[];mkIds(w.secs,'w'+w.n,w);if(w.mk)mkIds(MK[w.mk].secs,'mk'+w.mk,w)});
 
 /* state */
-const KEY='pap-course-v1';
-let S={done:{},notes:{},att:{},net:{},cfg:{shift:0}};
-try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x)S=Object.assign(S,x)}catch(e){}
+const ANON='pap-course-v1';
+let KEY=ANON;
+const blank=()=>({done:{},notes:{},att:{},net:{},cfg:{shift:0},ts:{}});
+function norm(x){const o=blank();if(x&&typeof x==='object')for(const g of ['done','notes','att','net','cfg','ts'])if(x[g]&&typeof x[g]==='object')o[g]=Object.assign(o[g],x[g]);return o}
+const loadLocal=k=>{try{return norm(JSON.parse(localStorage.getItem(k)||'null'))}catch(e){return blank()}};
+let S=loadLocal(ANON);
 const cache=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>document.querySelector(s);
@@ -623,7 +637,7 @@ const ck=(id,t)=>`<label class="it"><input type="checkbox" data-id="${id}"${S.do
 let col=null,ready=false;const pend={},fly={};
 const setSync=t=>{$('#sync').textContent=t};
 const LOCAL='Прогресс хранится в этом браузере. Резервная копия — в разделе «Все заметки».';
-function save(id,data){cache();if(!col)return;pend[id]=data;if(ready)flush(id)}
+function save(id,data){S.ts[id]=Date.now();cache();if(cloud&&uid){dirty=true;cloudPush();return}if(!col)return;pend[id]=data;if(ready)flush(id)}
 async function flush(id){
  if(fly[id]||!(id in pend))return;
  const d=pend[id];delete pend[id];fly[id]=1;setSync('Сохраняю…');
@@ -648,7 +662,7 @@ function apply(snap){
 }
 async function boot(){
  const use=window.claude?.use;
- if(!use){setSync(LOCAL);return}
+ if(!use){if(SB.url&&SB.key)return bootCloud();setSync(LOCAL);return}
  let db=null,user=null,uid=null;
  try{[db,user]=await Promise.all([use('db'),use('user')]);uid=user?await user.id():null}catch(e){}
  if(!db||!uid){setSync(LOCAL);return}
@@ -670,6 +684,87 @@ async function boot(){
   }
   cache();refresh();
  },e=>{clearTimeout(tm);setSync('Связь с аккаунтом потеряна — изменения сохраняются в этом браузере');col=null});
+}
+
+/* cloud — сайт на GitHub Pages: Supabase, одна строка на человека, доступ только к своей строке */
+const SB={url:'',key:''};
+const SITE=location.origin+location.pathname;
+let sb=null,cloud=false,uid=null,email='',gate=null,dirty=false,pushT=null,pushing=false,again=false,migr=null,curUid;
+const getV=(o,k)=>k.startsWith('d-')?o.done[k.slice(2)]:k.startsWith('n-')?o.notes[k.slice(2)]:o[k];
+const setV=(o,k,v)=>{if(k.startsWith('d-'))o.done[k.slice(2)]=v;else if(k.startsWith('n-'))o.notes[k.slice(2)]=v;else o[k]=v};
+const isEmpty=v=>v==null||v===''||v===false||(typeof v==='object'&&!Object.keys(v).length);
+const keysOf=o=>[...Object.keys(o.done).map(k=>'d-'+k),...Object.keys(o.notes).map(k=>'n-'+k),'att','net','cfg'];
+const clone=x=>JSON.parse(JSON.stringify(x??null));
+function merge(r,l){/* по каждому пункту побеждает более свежая правка */
+ const o=norm(clone(r));
+ for(const k of new Set(keysOf(l))){const lt=l.ts[k]||0,rt=r.ts[k]||0;
+  if(lt>rt||(!rt&&isEmpty(getV(r,k))&&!isEmpty(getV(l,k)))){setV(o,k,clone(getV(l,k)));if(lt)o.ts[k]=lt}}
+ return o}
+const countOf=o=>Object.values(o.done).filter(Boolean).length+Object.values(o.notes).filter(v=>String(v).trim()).length;
+const hm=()=>new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+function loadLib(){return new Promise((ok,no)=>{if(window.supabase)return ok();const t=document.createElement('script');t.src='vendor/supabase.js';t.onload=ok;t.onerror=no;document.head.append(t);setTimeout(no,15000)})}
+async function pull(){const {data,error}=await sb.from('progress').select('data').eq('user_id',uid).maybeSingle();if(error)throw error;return data?norm(data.data):null}
+function applyRemote(r){const a=document.activeElement,fk=a&&a.matches&&a.matches('textarea[data-n]')?a.dataset.n:null,keep=fk?S.notes[fk]:null;S=merge(r,S);if(fk)S.notes[fk]=keep;cache()}
+async function pushNow(){
+ if(!uid)return;if(pushing){again=true;return}pushing=true;setSync('Сохраняю в облако…');
+ try{const r=await pull();if(r)applyRemote(r);const {error}=await sb.from('progress').upsert({user_id:uid,data:S,updated_at:new Date().toISOString()});if(error)throw error;dirty=false;setSync('Сохранено в облаке · '+hm())}
+ catch(e){setSync('Нет связи с облаком — изменения сохранены на устройстве и отправятся, когда связь вернётся')}
+ pushing=false;if(again){again=false;pushNow()}
+}
+function cloudPush(){clearTimeout(pushT);pushT=setTimeout(pushNow,1200)}
+async function syncNow(){if(!cloud||!uid||gate)return;if(dirty)return pushNow();try{const r=await pull();if(r){applyRemote(r);refresh();setSync('Синхронизировано · '+hm())}}catch(e){}}
+function acct(){
+ const a=$('#acct');if(!a)return;a.textContent='';if(!cloud)return;
+ const b=(id,t)=>{const x=document.createElement('button');x.type='button';x.className='lnk';x.id=id;x.textContent=t;return x};
+ if(uid){a.append('Аккаунт: '+email+' · ',b('lout','Выйти'))}
+ else if(!gate){a.append(b('lgo','Войти'),' — чтобы прогресс сохранялся в облаке')}
+}
+async function bootCloud(){
+ setSync('Подключаюсь к облаку…');
+ try{await loadLib();sb=window.supabase.createClient(SB.url,SB.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}
+ catch(e){setSync(LOCAL+' Облако сейчас недоступно.');return}
+ cloud=true;
+ sb.auth.onAuthStateChange((ev,ses)=>{if(ev==='PASSWORD_RECOVERY'){gate='newpass';render(false);acct();return}setTimeout(()=>onSession(ses),0)});
+ const {data}=await sb.auth.getSession();onSession(data.session);
+}
+async function onSession(ses){
+ const id=ses?.user?.id||null;
+ if(gate==='newpass')return;
+ if(id&&id===curUid)return;curUid=id;
+ if(!id){uid=null;email='';KEY=ANON;S=loadLocal(ANON);let sk=false;try{sk=localStorage.getItem('pap-skip')==='1'}catch(e){}
+  gate=sk?null:'login';setSync(sk?LOCAL:'Войди, чтобы прогресс хранился в облаке');render(false);acct();return}
+ uid=id;email=ses.user.email||'';KEY='pap-course-u-'+uid;const local=loadLocal(KEY);
+ gate='wait';render(false);acct();
+ let r=null;
+ try{r=await pull()}catch(e){S=local;gate=null;setSync('Нет связи с облаком — показываю копию с этого устройства');render(false);acct();return}
+ const anon=loadLocal(ANON);
+ if(!r&&countOf(anon)&&!countOf(local)){S=local;migr={r,anon};gate='migrate';render(false);acct();return}
+ S=merge(r||blank(),local);cache();gate=null;render(false);acct();pushNow();
+}
+function vGate(){
+ if(gate==='wait')return `<div class="card vh"><h2>Загружаю твой прогресс…</h2><p class="lead">Секунду — забираю отметки и заметки из облака.</p></div>`;
+ if(gate==='migrate')return `<div class="card vh"><span class="chip s">Первый вход</span><h2>Перенести прогресс с этого устройства?</h2><p class="lead">На этом устройстве есть прогресс без входа: ${countOf(migr.anon)} отметок и заметок. Перенести его в аккаунт <b id="memail"></b>? Если это не твой прогресс (например, устройство общее), начни с нуля.</p><div class="bk"><button class="btn p" type="button" id="myes">Перенести</button><button class="btn" type="button" id="mno">Начать с нуля</button></div></div>`;
+ if(gate==='newpass')return `<div class="card vh"><span class="chip s">Новый пароль</span><h2>Придумай новый пароль</h2><form id="npf" class="lf"><label for="np">Новый пароль, минимум 6 символов</label><input id="np" type="password" autocomplete="new-password" minlength="6" required><div class="bk"><button class="btn p" type="submit">Сохранить пароль</button></div><p class="st" id="nst"></p></form></div>`;
+ return `<div class="card vh"><span class="chip s">Вход</span><h2>Твой прогресс — в облаке</h2><p class="lead">У каждого свой аккаунт. Отметки, заметки и баллы хранятся в облаке и одинаковы на телефоне и компьютере. Чужой прогресс не виден.</p>
+ <form id="lf" class="lf"><label for="le">Почта</label><input id="le" type="email" autocomplete="email" required><label for="lp">Пароль, минимум 6 символов</label><input id="lp" type="password" autocomplete="current-password" minlength="6" required>
+ <div class="bk"><button class="btn p" type="submit">Войти</button><button class="btn" type="button" id="lup">Создать аккаунт</button><button class="btn" type="button" id="lrs">Забыл пароль</button></div><p class="st" id="lst" aria-live="polite"></p></form>
+ <p class="sub" style="margin-top:12px"><button class="lnk" type="button" id="lskip">Продолжить без входа</button> — прогресс будет только на этом устройстве.</p></div>`;
+}
+const ruErr=e=>{const m=String(e?.message||e||'');
+ if(/Invalid login/i.test(m))return 'Неверная почта или пароль.';if(/not confirmed/i.test(m))return 'Сначала подтверди почту — ссылка в письме.';
+ if(/already registered|already exists/i.test(m))return 'Такой аккаунт уже есть — нажми «Войти».';if(/at least 6|Password should/i.test(m))return 'Пароль — минимум 6 символов.';
+ if(/rate limit|too many/i.test(m))return 'Слишком много попыток — подожди минуту.';if(/fetch|network/i.test(m))return 'Нет связи с облаком. Проверь интернет.';return 'Ошибка: '+m};
+async function authAct(kind){
+ const st=$('#lst'),em=$('#le').value.trim(),pw=$('#lp').value;st.textContent='';
+ if(!em){st.textContent='Впиши почту.';return}
+ try{
+  if(kind==='reset'){const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:SITE});if(error)throw error;st.textContent='Письмо со ссылкой для нового пароля отправлено на '+em+'.';return}
+  if(pw.length<6){st.textContent='Пароль — минимум 6 символов.';return}
+  st.textContent=kind==='up'?'Создаю аккаунт…':'Вхожу…';
+  if(kind==='up'){const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:SITE}});if(error)throw error;
+   if(!data.session)st.textContent='Готово. Мы отправили письмо на '+em+' — открой ссылку из него на этом устройстве, и ты войдёшь.';}
+  else{const {error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error}
+ }catch(e){st.textContent=ruErr(e)}
 }
 
 /* render */
@@ -745,6 +840,10 @@ function facts(){
  <div class="fr"><span>Продажа игроков, вся лига</span>${bar(301/300)}<b>301</b></div></div>
  <p class="src">Источник: Grant Thornton, «Finansowa Ekstraklasa 2025/26», по программе курса.</p></div>`;
 }
+function installCard(){
+ if(!location.hostname.endsWith('github.io')||matchMedia('(display-mode: standalone)').matches||navigator.standalone)return '';
+ return `<div class="card"><h3>Установи курс на телефон</h3><p class="sub" style="margin:0">iPhone: открой сайт в Safari → «Поделиться» → «На экран „Домой“». Android: Chrome → меню ⋮ → «Установить приложение».</p>${instEv?'<div class="bk"><button class="btn p" type="button" id="inst">Установить</button></div>':''}</div>`;
+}
 function keyDates(){
  const t=today(),D=(y,m,d)=>new Date(y,m-1,d);
  const ev=[[wStart(1),'Старт курса — неделя 1'],[D(2027,1,1),'Вступает в силу новый RSTP FIFA'],[D(2027,1,1),'Примерно с этой даты игроки с контрактами до 30.06.2027 могут договариваться с другими клубами (правило 6 месяцев) — проверь по RSTP'],
@@ -761,6 +860,7 @@ function vHome(){
  <div class="meta"><span>${range(w.n)}</span><span>${w.h} ч</span><span>${w.g}</span></div>
  <div class="wp">${bar(wPct(w))}<b>${wDone(w)}/${w.ids.length}</b></div>
  <p style="margin:16px 0 0"><a class="btn p" href="#w${w.n}">Открыть урок</a></p></div>
+ ${installCard()}
  <div class="warn">${LIC}</div>
  ${keyDates()}
  <div class="card"><h3>Все уроки</h3><p class="sub">Сессии и мастер-классы стоят на тех же местах, что у UEFA: сессия 1 — 5-я неделя, МК 1 — 8-я, сессия 2 — 9-я, МК 2 — 11-я, сессия 3 с аттестацией — 13-я.</p>
@@ -849,6 +949,7 @@ const VIEWS=['home','portfolio','exam','net','templates','lib','prompts','notes'
 function route(){const h=location.hash.slice(1);if(/^w([1-9]|1[0-3])$/.test(h)||VIEWS.includes(h))return h;return 'home'}
 function render(top){
  const r=route();
+ if(gate){$('#view').innerHTML=vGate();const me=$('#memail');if(me)me.textContent=email;hero();side();return}
  $('#view').innerHTML=r[0]==='w'&&r!=='w'?vWeek(+r.slice(1)):({home:vHome,templates:vTemplates,portfolio:vPortfolio,exam:vExam,net:vNet,lib:vLib,prompts:vPrompts,notes:vNotes}[r])();
  document.querySelectorAll('[data-np]').forEach(el=>el.textContent=S.notes[el.dataset.np]||'');
  hero();side();
@@ -894,7 +995,8 @@ async function replaceAll(o){
  const ns=new Set([...Object.keys(S.notes),...Object.keys(o.notes)]);
  for(const k of ns)if((S.notes[k]||'')!==(o.notes[k]||''))ch.push(['n-'+k,{v:o.notes[k]||''}]);
  for(const g of ['att','net','cfg'])if(JSON.stringify(S[g])!==JSON.stringify(o[g]))ch.push([g,o[g]]);
- S=o;cache();render(false);
+ o.ts=Object.assign({},S.ts);const now=Date.now();for(const [id] of ch)o.ts[id]=now;
+ S=o;cache();render(false);if(cloud&&uid&&ch.length){dirty=true;cloudPush()}
  const st=$('#bst');if(st)st.textContent='Загружено. Изменений: '+ch.length+(col?' — сохраняю в аккаунт…':'.');
  if(col){for(const [id,d] of ch){pend[id]=d;if(ready)await flush(id)}if(st&&ready)st.textContent='Загружено и сохранено. Изменений: '+ch.length+'.'}
 }
@@ -939,8 +1041,23 @@ document.addEventListener('change',e=>{
  if(e.target.id!=='bfile')return;const f=e.target.files[0];if(!f)return;
  const r=new FileReader();r.onload=()=>load(String(r.result));r.readAsText(f);e.target.value='';
 });
+document.addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(e.target.id==='lf')authAct('in');
+ if(e.target.id==='npf'){const pw=$('#np').value,st=$('#nst');if(pw.length<6){st.textContent='Минимум 6 символов.';return}
+  const {data,error}=await sb.auth.updateUser({password:pw});if(error){st.textContent=ruErr(error);return}
+  gate=null;curUid=undefined;history.replaceState(null,'',SITE);onSession({user:data.user})}
+});
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;
+ if(b.id==='inst'&&instEv){instEv.prompt();instEv=null}
+ if(b.id==='lup')authAct('up');
+ if(b.id==='lrs')authAct('reset');
+ if(b.id==='lskip'){try{localStorage.setItem('pap-skip','1')}catch(_){}gate=null;setSync(LOCAL);render(false);acct()}
+ if(b.id==='lgo'){try{localStorage.removeItem('pap-skip')}catch(_){}gate='login';render(false);acct()}
+ if(b.id==='lout'){clearTimeout(pushT);if(dirty)await pushNow();const k=KEY;await sb.auth.signOut();try{localStorage.removeItem(k);localStorage.removeItem('pap-skip')}catch(_){}curUid=undefined;onSession(null)}
+ if(b.id==='myes'){const now=Date.now(),a=migr.anon;for(const k of keysOf(a))if(!isEmpty(getV(a,k)))a.ts[k]=now;S=merge(migr.r||blank(),a);cache();try{localStorage.removeItem(ANON)}catch(_){}migr=null;gate=null;render(false);acct();pushNow()}
+ if(b.id==='mno'){S=merge(migr.r||blank(),S);cache();migr=null;gate=null;render(false);acct();pushNow()}
  if(b.id==='bdl'){try{const u=URL.createObjectURL(new Blob([dump()],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='pap-course-backup-'+today2()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);$('#bst').textContent='Файл скачивается. Если ничего не произошло — нажми «Скопировать копию».'}catch(_){$('#bst').textContent='Скачать не получилось — нажми «Скопировать копию».'}}
  if(b.id==='bcp'){try{await navigator.clipboard.writeText(dump());$('#bst').textContent='Копия в буфере обмена — вставь её в заметку или письмо себе.'}catch(_){const t=$('#bimp');t.value=dump();t.select();$('#bst').textContent='Текст копии выделен в поле выше — скопируй его вручную.'}}
  if(b.id==='bload')load($('#bimp').value);
@@ -956,6 +1073,11 @@ document.addEventListener('click',async e=>{
  }
 });
 window.addEventListener('hashchange',()=>render(true));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow()});
+window.addEventListener('online',()=>{if(cloud&&uid)pushNow()});
+setInterval(()=>{if(!document.hidden)syncNow()},60000);
+let instEv=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;if(route()==='home'&&!gate)refresh()});
+if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 render(false);
 boot();
 }

@@ -1,0 +1,16 @@
+{
+  "name": "Курс агента UEFA PAP",
+  "short_name": "Курс агента",
+  "description": "13-недельная программа футбольного агента: уроки, практика, прогресс и заметки.",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0D1014",
+  "theme_color": "#0D1014",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
