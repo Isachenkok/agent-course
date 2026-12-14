@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Курс агента UEFA PAP</title>
 <link rel="artifact-thumbnail" href="thumb.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -185,6 +185,46 @@ input.q{width:100%;max-width:440px;font:16px Inter,system-ui,sans-serif;min-heig
 @media(max-width:600px){.compact .stats span:nth-child(n+2){display:none}.compact .sync{display:none}.compact #acct{display:block}}
 @media(prefers-reduced-motion:reduce){#view>*,.flash{animation:none}.toast,.it input{transition:none}}
 @media(max-width:899px){.nl.scl .nb{display:none}}
+/* app shell on phones */
+.appbar,.tabbar{display:none}
+a,button,label,summary{-webkit-tap-highlight-color:transparent}
+a.card{display:block;text-decoration:none;color:inherit}a.card:hover{border-color:var(--mut)}
+.kc .kpi{margin-top:6px}.kc .sub{margin:6px 0 0}.kc h3::after{content:' ›';color:var(--mut)}
+.strip.mini{gap:4px;margin-top:14px}.strip.mini .tile .col{height:72px;background:var(--trk);border-color:var(--line)}.strip.mini .tile.s .col{background:color-mix(in srgb,var(--acc) 22%,var(--trk));border-color:var(--line)}.strip.mini .tile .fill{background:var(--at)}.strip.mini .tile .n{color:var(--ink);font-size:13px}.strip.mini .tile.cur .col{outline-color:var(--ink)}.strip.mini .tile .mk{display:none}
+.mi{display:grid;grid-template-columns:40px minmax(0,1fr) 20px;gap:12px;align-items:center;min-height:60px;padding:8px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.mi:first-of-type{border-top:0}
+.mic{width:40px;height:40px;border-radius:10px;background:var(--trk);display:grid;place-items:center;font:700 17px "Roboto Condensed",Arial,sans-serif}
+.mi b{display:block;font-weight:600}.mi small{display:block;color:var(--mut);font-size:14px;line-height:1.35}
+.chev{color:var(--mut);font-size:22px;text-align:right}
+@media(max-width:899px){
+ body{padding-bottom:calc(66px + env(safe-area-inset-bottom));overscroll-behavior-y:none}
+ aside{display:none}
+ body:not(.home) header{display:none}
+ .home header h1,.home .kick,.home .cap{display:none}
+ .home header{padding-top:16px;padding-bottom:18px}
+ .home #sync,.home #acct{display:none}
+ .home .tile .col{height:64px}
+ .main{padding-top:14px;gap:14px}
+ #view{gap:14px}
+ .appbar{display:flex;position:sticky;top:0;z-index:40;align-items:center;gap:6px;background:var(--dk);color:var(--hi);padding:calc(env(safe-area-inset-top) + 4px) max(10px,env(safe-area-inset-right)) 4px max(10px,env(safe-area-inset-left));min-height:calc(54px + env(safe-area-inset-top));border-bottom:1px solid #262D36}
+ .home .appbar{border-bottom-color:transparent}
+ .ab-t{flex:1;min-width:0;font:700 21px "Roboto Condensed",Arial,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:6px}
+ .ab-b{flex:none;width:44px;height:44px;display:grid;place-items:center;color:var(--hi);background:none;border:0;border-radius:12px;padding:0}
+ .ab-b svg{width:26px;height:26px}
+ .ab-b+.ab-t{padding-left:0}
+ .ab-p{flex:none;font:700 16px "Roboto Condensed",Arial,sans-serif;color:#0D1014;background:var(--acc);border-radius:99px;padding:5px 12px;text-decoration:none}
+ .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:40;background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);user-select:none;-webkit-user-select:none}
+ .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:62px;color:var(--mut);text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.1px}
+ .tab .ic{display:grid;place-items:center;width:56px;height:30px;border-radius:99px;transition:background .2s}
+ .tab svg{width:24px;height:24px}
+ .tab.on{color:var(--ink)}.tab.on .ic{background:var(--acc);color:#0D1014}
+ .tab:active .ic{transform:scale(.92)}
+ .gated .appbar,.gated .tabbar{display:none}
+ .gated body,.gated{padding-bottom:0}
+ .toast{bottom:calc(76px + env(safe-area-inset-bottom))}
+ .pn .btn{flex:1;justify-content:center}
+}
+@media(max-width:899px) and (prefers-reduced-motion:reduce){.tab .ic{transition:none}}
 .lnk{background:none;border:0;color:var(--acc);text-decoration:underline;text-underline-offset:2px;padding:10px 4px;font:inherit;cursor:pointer}
 .lk{margin:0;padding-left:18px}.lk li{margin:6px 0}
 .np{white-space:pre-wrap;font-size:15px;color:var(--ink);margin:6px 0 0;max-height:12em;overflow:auto}
@@ -199,6 +239,7 @@ input.q{width:100%;max-width:440px;font:16px Inter,system-ui,sans-serif;min-heig
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<div class="appbar" id="appbar"></div>
 <header class="band">
  <div class="in">
   <div>
@@ -223,6 +264,7 @@ input.q{width:100%;max-width:440px;font:16px Inter,system-ui,sans-serif;min-heig
  <section id="view" aria-live="polite"></section>
 </div></div>
 
+<nav class="tabbar" id="tabbar" aria-label="Разделы"></nav>
 <script>
 {
 const L=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
@@ -1150,6 +1192,7 @@ function todayPlan(){
 }
 function hero(){
  const done=ALL.filter(id=>S.done[id]).length,p=ALL.length?done/ALL.length:0;
+ const ap=$('#appbar .ab-p');if(ap)ap.textContent=Math.round(p*100)+'%';
  $('#pct').textContent=Math.round(p*100)+'%';
  $('#tasks').textContent=done+' из '+ALL.length;
  $('#hrs').textContent='≈ '+Math.round(W.reduce((a,w)=>a+w.h*wPct(w),0));
@@ -1167,7 +1210,7 @@ function side(){
  const v=route();
  const it=(h,nb,t,d,cls='')=>`<a class="nl ${cls}${v===h?' on':''}" href="#${h}"><span class="nb">${nb}</span><span class="nt">${t}</span>${d?`<span class="nd">${d}</span>`:''}<span class="lbl">${t}</span></a>`;
  const wk=w=>`<a class="nl${w.s?' ses':''}${v==='w'+w.n?' on':''}" href="#w${w.n}"><span class="nb">${w.n}</span><span class="nt">${esc(w.t)}</span><span class="nd">${range(w.n)} ${bar(wPct(w))}</span></a>`;
- $('#side').innerHTML=it('home','◉','Обзор курса','')+'<div class="sep"></div>'+W.map(wk).join('')+'<div class="sep"></div>'+
+ $('#side').innerHTML=it('home','◉','Обзор курса','')+it('course','☰','Программа курса','')+it('progress','▮','Прогресс','')+'<div class="sep"></div>'+W.map(wk).join('')+'<div class="sep"></div>'+
   it('scout','⌖','Скаутинг',`13 уроков ${bar(scTotal(scMine())?scDone(scMine())/scTotal(scMine()):0)}`)+
   (v==='scout'||/^s\d/.test(v)?SC.map(s=>`<a class="nl scl${v==='s'+s.n?' on':''}" href="#s${s.n}"><span class="nb">${s.n}</span><span class="nt">${esc(s.t)}</span><span class="lbl">Урок ${s.n}</span></a>`).join(''):'')+'<div class="sep"></div>'+
   [['portfolio','✓','Портфель'],['exam','★','Аттестация'],['net','⇄','Нетворкинг'],['templates','▤','Шаблоны'],['prompts','›','Промпты'],['res','↗','Ресурсы'],['gl','Aa','Словарь'],['lib','≡','Библиотека'],['notes','✎','Все заметки']].map(x=>it(x[0],x[1],x[2],'')).join('');
@@ -1230,7 +1273,7 @@ function keyDates(){
 }
 function vHome(){
  const c=curW(),nt=nextTask(),w=nt?nt.w:c>=1&&c<=13?W[c-1]:W[12];
- const shift=+S.cfg.shift||0,mine=scMine(),sn=mine.find(s=>s.ids.some(i=>!S.done[i])),md=scDone(mine),mt=scTotal(mine);
+ const mine=scMine(),sn=mine.find(s=>s.ids.some(i=>!S.done[i])),md=scDone(mine),mt=scTotal(mine);
  return `<div class="card vh"><span class="chip s">${!nt?'Всё выполнено':ALL.some(i=>S.done[i])?'Продолжить':'Начать'}</span><h2>Неделя ${w.n}: ${esc(w.t)}</h2>
  <div class="meta"><span>${range(w.n)}</span><span>${w.h} ч</span><span>${w.g}</span></div>
  <div class="wp">${bar(wPct(w))}<b>${wDone(w)}/${w.ids.length}</b></div>
@@ -1242,8 +1285,15 @@ function vHome(){
  <div class="bk" style="margin-top:14px">${sn?`<a class="btn p" href="#s${sn.n}">Урок ${sn.n}: ${esc(sn.t)}</a>`:''}<a class="btn" href="#scout">Все уроки и роли</a></div></div>
  <div class="warn">${LIC}</div>
  ${keyDates()}
- <div class="card"><h3>Все уроки</h3><p class="sub">Сессии и мастер-классы стоят на тех же местах, что у UEFA: сессия 1 — 5-я неделя, МК 1 — 8-я, сессия 2 — 9-я, МК 2 — 11-я, сессия 3 с аттестацией — 13-я.</p>
- <div>${W.map(x=>`<a class="wk${x.s?' ses':''}" href="#w${x.n}"><span class="nb">${x.n}</span><span>${esc(x.t)}<small>${range(x.n)} · ${x.g} · ${x.h} ч</small>${bar(wPct(x))}</span><em>${Math.round(wPct(x)*100)}%</em></a>`).join('')}</div></div>
+ <p style="margin:0"><a class="btn" href="#course">Вся программа: 13 недель, сдвиг календаря, ритм →</a></p>
+ `;
+}
+function vCourse(){
+ const shift=+S.cfg.shift||0,done=ALL.filter(id=>S.done[id]).length,c=curW();
+ const groups=[];W.forEach(x=>{const g=groups[groups.length-1];if(g&&g[0]===x.g)g[1].push(x);else groups.push([x.g,[x]])});
+ const row=x=>`<a class="wk${x.s?' ses':''}" href="#w${x.n}"><span class="nb">${x.n}</span><span>${esc(x.t)}${c===x.n?' <span class="tag pro">сейчас</span>':''}<small>${range(x.n)} · ${x.h} ч${x.mk?' · мастер-класс':''}</small>${bar(wPct(x))}</span><em>${Math.round(wPct(x)*100)}%</em></a>`;
+ return `<div class="card vh"><span class="chip s">13 недель · ≈116 часов</span><h2>Программа курса</h2><p class="lead">Сессии и мастер-классы стоят на тех же местах, что у UEFA: сессия 1 — 5-я неделя, МК 1 — 8-я, сессия 2 — 9-я, МК 2 — 11-я, сессия 3 с аттестацией — 13-я.</p><div class="wp">${bar(ALL.length?done/ALL.length:0)}<b>${done}/${ALL.length}</b></div></div>
+ ${groups.map(g=>`<div class="card"><h3>${g[0]}</h3><div>${g[1].map(row).join('')}</div></div>`).join('')}
  <div class="card"><h3>Сдвиг календаря</h3><p class="sub">Если неделя сорвалась — сдвигай весь календарь на неделю, а не сжимай сессию.</p>
  <div class="ctr"><button type="button" id="sh-" aria-label="Сдвинуть назад">−</button><b class="cond" style="font-size:22px;min-width:7em;text-align:center">${shift?(shift>0?'+':'')+shift+' нед.':'без сдвига'}</b><button type="button" id="sh+" aria-label="Сдвинуть вперёд">+</button></div>
  <p class="sub" style="margin-top:10px">Финиш: ${fmt(wEnd(13))}.${wEnd(13).getFullYear()}</p></div>
@@ -1399,17 +1449,57 @@ function vGl(){
  <div class="card"><div class="dl gl">${GL.map(x=>`<div data-g="${esc((x[0]+' '+x[1]).toLowerCase())}"><b>${x[0]}</b><span>${x[1]} <span class="tag${x[2]==='скаут'?' pro':''}">${x[2]}</span></span></div>`).join('')}</div><p class="sub" id="glnone" hidden style="margin:10px 0 0">Ничего не нашлось.</p></div>`;
 }
 
-const VIEWS=['home','scout','portfolio','exam','net','templates','lib','prompts','res','gl','notes'];
+const VIEWS=['home','course','progress','more','scout','portfolio','exam','net','templates','lib','prompts','res','gl','notes'];
+function vProgress(){
+ const done=ALL.filter(id=>S.done[id]).length,p=ALL.length?done/ALL.length:0,mine=scMine(),md=scDone(mine),mt=scTotal(mine);
+ const pf=PF.filter((_,i)=>S.done['pf-'+i]).length,a=S.att,has=k=>a[k]!==''&&a[k]!=null;
+ const ex=[has('test')&&+a.test>=32,[0,1,2,3].every(i=>has('c'+i)&&+a['c'+i]>=4),PF.every((_,i)=>S.done['pf-'+i])&&!!S.done['w13-3-2']].filter(Boolean).length;
+ const k=(h,t,v,of,sub)=>`<a class="card kc" href="#${h}"><h3>${t}</h3><div class="kpi">${v}${of!=null?` <small>из ${of}</small>`:''}</div><p class="sub">${sub}</p></a>`;
+ const hrs=Math.round(W.reduce((s,w)=>s+w.h*wPct(w),0));
+ return `<div class="card vh"><span class="chip s">Твой прогресс</span><h2>${Math.round(p*100)}% курса</h2><div class="wp">${bar(p)}<b>${done}/${ALL.length}</b></div>
+ <div class="strip mini">${W.map(w=>`<a class="tile${w.s?' s':''}${curW()===w.n?' cur':''}" href="#w${w.n}" title="Неделя ${w.n}"><span class="mk"></span><span class="col"><span class="fill" style="height:${Math.round(wPct(w)*100)}%"></span></span><span class="n">${w.n}</span></a>`).join('')}</div></div>
+ <div class="grid2">
+ ${k('course','Часы','≈ '+hrs,116,'По выполненным заданиям каждой недели')}
+ ${k('scout','Скаутинг',md,mt,role()?'Твой обязательный объём':'Выбери роль в разделе «Скаутинг»')}
+ ${k('portfolio','Портфель',pf,PF.length,'Готовые рабочие материалы к защите')}
+ ${k('exam','Аттестация',ex,3,'Тест, кейс-симуляция, защита портфеля')}
+ ${k('net','Нетворкинг',+S.net.c||0,60,'Релевантные контакты к концу программы')}
+ </div>`;
+}
+function vMore(){
+ const m=(h,ic,t,d)=>`<a class="mi" href="#${h}"><span class="mic">${ic}</span><span><b>${t}</b><small>${d}</small></span><span class="chev">›</span></a>`;
+ const acc=cloud?(uid?`<p style="margin:0">Ты вошёл как <b>${esc(email)}</b></p><p class="st" style="margin:6px 0 0">${esc($('#sync')?.textContent||'')}</p><div class="bk"><button class="btn" type="button" id="lout2">Выйти</button></div>`:`<p class="sub" style="margin:0">Войди, чтобы прогресс сохранялся в облаке и был на всех устройствах.</p><div class="bk"><button class="btn p" type="button" id="lgo2">Войти</button></div>`):`<p class="sub" style="margin:0">${esc($('#sync')?.textContent||'')}</p>`;
+ return `<div class="card"><h3>Инструменты</h3>${m('templates','▤','Шаблоны','Досье, скаут-отчёты, чек-листы, планы')}${m('prompts','›','Промпты','Claude как преподаватель и соперник в переговорах')}${m('notes','✎','Все заметки','Конспект и резервная копия')}</div>
+ <div class="card"><h3>Знания</h3>${m('res','↗','Ресурсы','Курсы, YouTube, сайты и X для скаута и агента')}${m('gl','Aa','Словарь','Термины агента и скаута')}${m('lib','≡','Библиотека','Регламенты, отчёты, книги')}</div>
+ ${installCard()}
+ <div class="card"><h3>Аккаунт</h3>${acc}</div>`;
+}
+/* app shell: tabs, top bar, per-tab memory */
+const TAB_OF=r=>r==='home'?'home':r==='course'||/^w\d/.test(r)?'course':r==='scout'||/^s\d/.test(r)?'scout':['progress','portfolio','exam','net'].includes(r)?'progress':'more';
+const PARENT=r=>/^w\d/.test(r)?'course':/^s\d/.test(r)?'scout':['portfolio','exam','net'].includes(r)?'progress':['templates','prompts','notes','res','gl','lib'].includes(r)?'more':null;
+const TITLE=r=>/^w\d/.test(r)?'Неделя '+r.slice(1):/^s\d/.test(r)?'Скаутинг · урок '+r.slice(1):{home:'Сегодня',course:'Курс',scout:'Скаутинг',progress:'Прогресс',more:'Ещё',portfolio:'Портфель',exam:'Аттестация',net:'Нетворкинг',templates:'Шаблоны',prompts:'Промпты',notes:'Все заметки',res:'Ресурсы',gl:'Словарь',lib:'Библиотека'}[r]||'';
+const ICON={home:'<path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',course:'<path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5z"/><path d="M5 20.5A2.5 2.5 0 0 1 7.5 18H19v3H7.5"/>',scout:'<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/>',progress:'<path d="M5 20v-7M12 20V4M19 20v-10"/>',more:'<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>'};
+const svg=(d,w=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const tabLast={},SCR={};let prevR=null;
+function shell(r){
+ const t=TAB_OF(r),par=PARENT(r),done=ALL.filter(id=>S.done[id]).length;
+ tabLast[t]=r;
+ $('#appbar').innerHTML=(par?`<button class="ab-b" type="button" id="abback" aria-label="Назад">${svg('<path d="M15 5l-7 7 7 7"/>',2.4)}</button>`:'')+`<span class="ab-t">${TITLE(r)}</span><a class="ab-p" href="#progress" aria-label="Прогресс курса">${Math.round(ALL.length?done/ALL.length*100:0)}%</a>`;
+ $('#tabbar').innerHTML=[['home','Сегодня'],['course','Курс'],['scout','Скаутинг'],['progress','Прогресс'],['more','Ещё']].map(([k,l])=>{const on=k===t,h=on?k:(tabLast[k]||k);
+  return `<a class="tab${on?' on':''}" href="#${h}" data-tab="${k}"${on?' aria-current="page"':''}><span class="ic">${svg(ICON[k],k==='more'?2.6:2)}</span>${l}</a>`}).join('');
+}
 function route(){const h=location.hash.slice(1);if(/^[ws]([1-9]|1[0-3])$/.test(h)||VIEWS.includes(h))return h;return 'home'}
 function render(top){
  const r=route();
- document.body.classList.toggle('gated',!!gate);document.body.classList.toggle('compact',!gate&&r!=='home');
+ document.body.classList.toggle('gated',!!gate);document.body.classList.toggle('compact',!gate&&r!=='home');document.body.classList.toggle('home',r==='home');
+ if(prevR&&prevR!==r)SCR[prevR]=window.scrollY;
  if(gate){$('#view').innerHTML=vGate();const me=$('#memail');if(me)me.textContent=email;hero();side();return}
- $('#view').innerHTML=/^w\d/.test(r)?vWeek(+r.slice(1)):/^s\d/.test(r)?vScout(+r.slice(1)):({home:vHome,scout:vScoutHub,templates:vTemplates,portfolio:vPortfolio,exam:vExam,net:vNet,lib:vLib,prompts:vPrompts,res:vRes,gl:vGl,notes:vNotes}[r])();
+ $('#view').innerHTML=/^w\d/.test(r)?vWeek(+r.slice(1)):/^s\d/.test(r)?vScout(+r.slice(1)):({home:vHome,course:vCourse,progress:vProgress,more:vMore,scout:vScoutHub,templates:vTemplates,portfolio:vPortfolio,exam:vExam,net:vNet,lib:vLib,prompts:vPrompts,res:vRes,gl:vGl,notes:vNotes}[r])();
  document.querySelectorAll('[data-np]').forEach(el=>el.textContent=S.notes[el.dataset.np]||'');
- hero();side();
- if(window.innerWidth<900)$('#side').scrollLeft=($('#side .on')?.offsetLeft||0)-16;
- if(top){if(r==='home')window.scrollTo(0,0);else $('#view').scrollIntoView({block:'start'})}
+ hero();side();shell(r);
+ const mob=window.innerWidth<900;
+ if(top){if(mob)window.scrollTo(0,PARENT(r)?0:(SCR[r]||0));else if(r==='home')window.scrollTo(0,0);else $('#view').scrollIntoView({block:'start'})}
+ prevR=r;
  if(focusId){const t=document.querySelector(`[data-id="${focusId}"]`);focusId=null;const l=t&&t.closest('.it');if(l){l.scrollIntoView({block:'center'});l.classList.add('flash')}}
 }
 let focusId=null,toastT=null;
@@ -1477,7 +1567,7 @@ document.addEventListener('change',e=>{
  if(el.matches('input[data-id]')){
   const id=el.dataset.id;S.done[id]=el.checked;save('d-'+id,{v:el.checked});
   const y=window.scrollY;
-  if(['exam','portfolio','lib','scout'].includes(route())){render(false);window.scrollTo(0,y)}
+  if(['exam','portfolio','lib','scout','progress'].includes(route())){render(false);window.scrollTo(0,y)}
   else{hero();side();const n=route(),u=/^w\d/.test(n)?W[+n.slice(1)-1]:/^s\d/.test(n)?SC[+n.slice(1)-1]:null;if(u){const b=document.querySelector('.vh .wp');if(b)b.innerHTML=bar(wPct(u))+`<b>${wDone(u)}/${u.ids.length}</b>`}}
   if(el.checked){const full=u=>u&&u.ids.every(i=>S.done[i]);const w=W.find(x=>x.ids.includes(id)),sc=SC.find(x=>x.ids.includes(id));
    if(full(w))toast(`<b>Неделя ${w.n} закрыта.</b> ${w.n<13?`Дальше — <a href="#w${w.n+1}" style="color:inherit">неделя ${w.n+1}</a>.`:'Остался финал — проверь аттестацию.'}`);
@@ -1516,12 +1606,13 @@ document.addEventListener('submit',async e=>{
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.role){S.cfg=Object.assign({},S.cfg,{role:b.dataset.role});save('cfg',S.cfg);const y=window.scrollY;render(false);window.scrollTo(0,y);return}
+ if(b.id==='abback'){const par=PARENT(route());if(par){if(prevBack===par)history.back();else location.hash='#'+par}return}
  if(b.id==='inst'&&instEv){instEv.prompt();instEv=null}
  if(b.id==='lup')authAct('up');
  if(b.id==='lrs')authAct('reset');
  if(b.id==='lskip'){try{localStorage.setItem('pap-skip','1')}catch(_){}gate=null;setSync(LOCAL);render(false);acct()}
- if(b.id==='lgo'){try{localStorage.removeItem('pap-skip')}catch(_){}gate='login';render(false);acct()}
- if(b.id==='lout'){clearTimeout(pushT);if(dirty)await pushNow();const k=KEY;await sb.auth.signOut();try{localStorage.removeItem(k);localStorage.removeItem('pap-skip')}catch(_){}curUid=undefined;onSession(null)}
+ if(b.id==='lgo'||b.id==='lgo2'){try{localStorage.removeItem('pap-skip')}catch(_){}gate='login';render(false);acct()}
+ if(b.id==='lout'||b.id==='lout2'){clearTimeout(pushT);if(dirty)await pushNow();const k=KEY;await sb.auth.signOut();try{localStorage.removeItem(k);localStorage.removeItem('pap-skip')}catch(_){}curUid=undefined;onSession(null)}
  if(b.id==='myes'){const now=Date.now(),a=migr.anon;for(const k of keysOf(a))if(!isEmpty(getV(a,k)))a.ts[k]=now;S=merge(migr.r||blank(),a);cache();try{localStorage.removeItem(ANON)}catch(_){}migr=null;gate=null;render(false);acct();pushNow()}
  if(b.id==='mno'){S=merge(migr.r||blank(),S);cache();migr=null;gate=null;render(false);acct();pushNow()}
  if(b.id==='bdl'){try{const u=URL.createObjectURL(new Blob([dump()],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='pap-course-backup-'+today2()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);$('#bst').textContent='Файл скачивается. Если ничего не произошло — нажми «Скопировать копию».'}catch(_){$('#bst').textContent='Скачать не получилось — нажми «Скопировать копию».'}}
@@ -1538,13 +1629,15 @@ document.addEventListener('click',async e=>{
   try{await navigator.clipboard.writeText(txt);$('#cpst').textContent='Скопировано: '+parts.length+' разделов'}catch(_){$('#cpst').textContent='Браузер не дал скопировать — выдели текст вручную'}
  }
 });
+let prevBack=null;window.addEventListener('hashchange',e=>{try{prevBack=new URL(e.oldURL).hash.slice(1)||'home'}catch(_){prevBack=null}},true);
+document.addEventListener('click',e=>{const a=e.target.closest('a.tab');if(!a)return;if(a.classList.contains('on')){e.preventDefault();const k=a.dataset.tab;if(route()!==k)location.hash='#'+k;else window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-focus]');if(!a)return;focusId=a.dataset.focus;if(location.hash===a.getAttribute('href')){e.preventDefault();render(false)}});
 document.addEventListener('input',e=>{if(e.target.id!=='glq')return;const q=e.target.value.trim().toLowerCase();let k=0;document.querySelectorAll('[data-g]').forEach(r=>{const on=!q||r.dataset.g.includes(q);r.hidden=!on;if(on)k++});const nn=$('#glnone');if(nn)nn.hidden=k>0});
 window.addEventListener('hashchange',()=>render(true));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow()});
 window.addEventListener('online',()=>{if(cloud&&uid)pushNow()});
 setInterval(()=>{if(!document.hidden)syncNow()},60000);
-let instEv=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;if(route()==='home'&&!gate)refresh()});
+let instEv=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;if((route()==='home'||route()==='more')&&!gate)refresh()});
 if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 render(false);
 boot();
