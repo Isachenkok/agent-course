@@ -687,7 +687,7 @@ async function boot(){
 }
 
 /* cloud — сайт на GitHub Pages: Supabase, одна строка на человека, доступ только к своей строке */
-const SB={url:'',key:''};
+const SB={url:'https://znuctjwaolmbqbeyjwjj.supabase.co',key:'sb_publishable_Csym12hCJUu_-GA6gpMafg_o21Heub2'};
 const SITE=location.origin+location.pathname;
 let sb=null,cloud=false,uid=null,email='',gate=null,dirty=false,pushT=null,pushing=false,again=false,migr=null,curUid;
 const getV=(o,k)=>k.startsWith('d-')?o.done[k.slice(2)]:k.startsWith('n-')?o.notes[k.slice(2)]:o[k];
