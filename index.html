@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Курс агента UEFA PAP</title>
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta name="claude:search" content="Интерактивный 13-недельный курс футбольного агента по модели UEFA Player Agent Programme: уроки по неделям, сессии и мастер-классы с чекбоксами заданий. Отмечаешь выполненное, пишешь заметки к каждому уроку, ведёшь портфель, аттестацию и нетворкинг. Тёмная шапка с лаймовыми столбиками прогресса по неделям, как табло. Похоже на учебный трекер или course player.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--dk:#0D1014;--pn:#161B22;--ln:#262D36;--acc:#C6F432;--hi:#EEF0EA;--hm:#9AA3AE;
+--bg:light-dark(#EEEDE7,#0D1014);--card:light-dark(#FAF9F5,#161B22);--ink:light-dark(#14181D,#EEF0EA);
+--mut:light-dark(#5B636D,#9AA3AE);--line:light-dark(#DCDAD2,#262D36);--trk:light-dark(#DCDAD2,#262D36);
+--at:light-dark(#3F5600,#C6F432);--warn:light-dark(#FFE9E4,#2A1715);--wi:light-dark(#8A1F11,#FFB4A6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.big,.cond{font-family:"Roboto Condensed","Arial Narrow",Arial,sans-serif;line-height:1.05;margin:0}
+a{color:var(--at);text-underline-offset:2px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+
+/* hero */
+header{background:var(--dk);color:var(--hi);padding-top:clamp(24px,4vw,48px);padding-bottom:clamp(20px,3vw,36px)}
+header .in{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){header .in{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:end}}
+.kick{color:var(--hm);font-size:15px;margin:0 0 10px}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+.score{display:flex;gap:24px;align-items:flex-end;flex-wrap:wrap;margin-top:22px}
+.big{font-size:clamp(64px,10vw,104px);font-weight:800;color:var(--acc);line-height:.85}
+.stats{display:grid;gap:2px;font-size:15px;color:var(--hm)}
+.stats b{color:var(--hi);font-weight:600}
+.now{margin-top:18px;font-size:16px;color:var(--hi)}
+.now a{color:var(--acc)}
+.sync{font-size:13px;color:var(--hm);margin-top:8px}
+.strip{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:clamp(3px,.6vw,8px);align-items:end}
+.tile{display:grid;grid-template-rows:auto 1fr auto;gap:6px;text-decoration:none;color:var(--hm);text-align:center}
+.tile .mk{font-size:13px;height:18px;color:var(--hm);white-space:nowrap}
+.tile .col{height:clamp(150px,22vw,230px);background:var(--pn);border-radius:6px;position:relative;overflow:hidden;border:1px solid var(--ln)}
+.tile.s .col{background:#1d2410;border-color:#3d4d12}
+.tile .fill{position:absolute;left:0;right:0;bottom:0;background:var(--acc);transition:height .4s}
+.tile.s .mk{color:var(--acc);font-weight:600}
+.tile .n{font:700 15px "Roboto Condensed",Arial,sans-serif;color:var(--hi)}
+.tile.cur .col{outline:2px solid var(--hi);outline-offset:2px}
+.tile:hover .col{border-color:var(--hm)}
+.cap{font-size:13px;color:var(--hm);margin:12px 0 0}
+@media(prefers-reduced-motion:reduce){.tile .fill,.bar i{transition:none}}
+
+/* layout */
+.main{display:grid;gap:24px;grid-template-columns:minmax(0,1fr);padding-top:24px;padding-bottom:64px}
+@media(min-width:900px){.main{grid-template-columns:270px minmax(0,1fr)}}
+aside nav{display:flex;flex-direction:column;gap:2px}
+@media(min-width:900px){aside nav{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding-right:4px}}
+.nl{flex:none;display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 10px;align-items:center;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none;min-height:44px}
+.nl:hover{background:var(--card)}
+.nl.on{background:var(--ink);color:var(--bg)}
+.nl.on .nd,.nl.on .bar{opacity:.85}
+.nb{font:700 17px "Roboto Condensed",Arial,sans-serif;text-align:center;border-radius:6px;padding:2px 0;background:var(--trk)}
+.nl.ses .nb{background:var(--acc);color:#0D1014}
+.nl.on .nb{background:var(--acc);color:#0D1014}
+.nt{font-size:15px;font-weight:500;line-height:1.25}
+.nd{grid-column:2;font-size:13px;color:inherit;opacity:.65;display:flex;gap:8px;align-items:center}
+.nd .bar{flex:1}
+.sep{height:1px;background:var(--line);margin:8px 4px}
+@media(max-width:899px){
+ aside nav{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:6px}
+ .nl{display:flex;flex:none;padding:8px 12px;background:var(--card);border:1px solid var(--line)}
+ .nl .nt,.nl .nd{display:none}.nl .nb{background:none;padding:0;min-width:20px}
+ .nl.ses .nb{background:none;color:inherit}
+ .nl .lbl{display:inline;font-size:15px}
+ .sep{display:none}
+ .nl.on .nb{background:none;color:inherit}
+}
+.lbl{display:none}
+.bar{height:6px;background:var(--trk);border-radius:3px;overflow:hidden;display:block}
+.bar i{display:block;height:100%;background:var(--at);transition:width .4s}
+.nl.on .bar i{background:var(--acc)}
+
+/* content */
+#view{display:grid;gap:18px;align-content:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2.5vw,26px)}
+.chip{display:inline-block;font-size:14px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--trk);color:var(--ink)}
+.chip.s{background:var(--acc);color:#0D1014}
+.vh h2{font-size:clamp(32px,4.4vw,48px);font-weight:800;margin:12px 0 10px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mut);font-size:15px}
+.lead{margin:14px 0 0;max-width:70ch}
+.wp{display:flex;align-items:center;gap:14px;margin-top:16px}
+.wp .bar{flex:1;height:10px;border-radius:5px}
+.wp b{font:800 26px "Roboto Condensed",Arial,sans-serif}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:16px}
+.day{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px}
+.day b{font:700 18px "Roboto Condensed",Arial,sans-serif;margin-right:6px}
+.day span{color:var(--mut);display:block;font-size:14px}
+.day.mkd{background:var(--acc);color:#0D1014;border-color:var(--acc)}.day.mkd span{color:#2b3510}
+.free{font-size:14px;color:var(--mut);margin:10px 0 0}
+h3{font-size:24px;font-weight:700;margin:0 0 4px}
+.sub{color:var(--mut);font-size:15px;margin:0 0 10px;max-width:70ch}
+.it{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);cursor:pointer}
+.it:first-of-type{border-top:0}
+.it input{appearance:none;flex:none;width:24px;height:24px;margin:0;border:2px solid var(--mut);border-radius:6px;display:grid;place-content:center;cursor:pointer;background:transparent}
+.it input:checked{background:var(--acc);border-color:var(--acc)}
+.it input:checked::after{content:"";width:12px;height:7px;border:3px solid #0D1014;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.it span{padding-top:1px}
+.it input:checked+span{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--mut)}
+.it input:checked+span a{color:var(--mut)}
+.info{margin:6px 0 4px;padding:0 0 0 18px;color:var(--ink)}
+.info li{margin:3px 0}
+.crit{background:var(--acc);color:#0D1014;border-radius:12px;padding:16px 20px}
+.crit a{color:#0D1014}
+.crit h3{font-size:20px}
+.warn{background:var(--warn);color:var(--wi);border-radius:12px;padding:14px 18px}
+.mkc{border:2px solid var(--ink)}
+textarea{width:100%;min-height:180px;font:16px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;resize:vertical}
+.nh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.st{font-size:13px;color:var(--mut)}
+.pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover{border-color:var(--mut)}
+.facts{display:grid;gap:10px;margin:8px 0 4px}
+.fr{display:grid;grid-template-columns:minmax(90px,130px) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.fr .bar{height:14px;border-radius:4px}
+.fr b{font:700 18px "Roboto Condensed",Arial,sans-serif}
+.src{font-size:13px;color:var(--mut);margin:8px 0 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px 9px 0;border-top:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut);border-top:0}
+.grid2{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.kpi{font:800 clamp(40px,6vw,60px) "Roboto Condensed",Arial,sans-serif;line-height:1}
+.kpi small{font-size:.45em;color:var(--mut);font-weight:700}
+.ctr{display:flex;gap:8px;align-items:center;margin-top:12px}
+.ctr button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;font-weight:600}
+input[type=number]{font:16px Inter,sans-serif;width:90px;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.fld{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.fld:first-of-type{border-top:0}
+.ok{color:var(--at);font-weight:600}.no{color:var(--mut)}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:14px;line-height:1.5;white-space:pre-wrap;margin:10px 0}
+.bk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+textarea.imp{min-height:90px;font-size:14px}
+.lk{margin:0;padding-left:18px}.lk li{margin:6px 0}
+.np{white-space:pre-wrap;font-size:15px;color:var(--ink);margin:6px 0 0;max-height:12em;overflow:auto}
+.cards{display:grid;gap:10px}
+.wk{display:grid;grid-template-columns:46px minmax(0,1fr) 60px;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.wk:first-child{border-top:0}
+.wk .nb{font-size:20px;padding:6px 0}
+.wk.ses .nb{background:var(--acc);color:#0D1014}
+.wk small{display:block;color:var(--mut);font-size:13px}
+.wk em{font-style:normal;font:700 18px "Roboto Condensed",Arial,sans-serif;text-align:right}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+ <div class="in">
+  <div>
+   <p class="kick">Программа футбольного агента по модели UEFA PAP · 13 недель · ≈116 часов</p>
+   <h1>Курс агента</h1>
+   <div class="score">
+    <div class="big" id="pct">0%</div>
+    <div class="stats"><span><b id="tasks">0 из 0</b> заданий</span><span><b id="hrs">0</b> из 116 часов</span><span><b id="pf">0 из 11</b> в портфеле</span></div>
+   </div>
+   <div class="now" id="now"></div>
+   <div class="sync" id="sync">Загрузка прогресса…</div>
+  </div>
+  <div>
+   <div class="strip" id="strip"></div>
+   <p class="cap">Столбик — выполнено за неделю. С — интенсивная сессия, МК — мастер-класс в воскресенье.</p>
+  </div>
+ </div>
+</header>
+<div class="band"><div class="in main">
+ <aside><nav id="side" aria-label="Разделы курса"></nav></aside>
+ <section id="view" aria-live="polite"></section>
+</div></div>
+
+<script>
+{
+const L=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+const PR={
+ neg:'#prompts',
+};
+const RG=[['Пн','18:30–20:00','теория'],['Ср','18:30–20:00','теория'],['Пт','18:30–20:00','практика'],['Вс','10:00–13:30','главное практическое задание']];
+const RS=[['Пн','18:00–20:00','день 1, теория'],['Ср','18:00–20:00','день 2, теория'],['Пт','18:00–20:00','день 3, теория'],['Вс','10:00–17:00','практика всех трёх дней, с перерывом']];
+
+const W=[
+{t:'Кто управляет футболом',g:'Блок 1',h:8,res:'Экосистема футбола и governance',
+ lead:'E-learning: экосистема футбола и governance. Итог блока — карта экосистемы и 10 досье на клубы, на которых строится Сессия 1.',
+ secs:[
+ ['Теория · пн, ср','',[
+  'Уровни: FIFA → UEFA → национальные ассоциации (PZPN, АБФФ) → лиги → клубы',
+  'Кто что решает: регистрация игроков, трансферные окна, споры, лицензирование клубов',
+  'Кто представляет стороны: клубы — European Football Clubs (бывшая ECA), игроки — FIFPRO, лиги — European Leagues, агенты — European Football Agents Association']],
+ ['Практика · пт, вс','Схема на 1 страницу «Польша и Беларусь». Названия органов и регламентов найди на '+L('https://pzpn.pl','pzpn.pl')+' и '+L('https://abff.by','abff.by')+'.',[
+  'Какой орган регистрирует игрока — Польша и Беларусь',
+  'Где решаются споры игрок–клуб',
+  'Кто лицензирует клубы',
+  'Схема собрана на 1 странице и лежит в портфеле']]],
+ crit:'Карта экосистемы Польши и Беларуси — первый пункт портфеля.'},
+{t:'Деньги в футболе: финансы клубов, рынок ЦВЕ',g:'Блок 1',h:8,res:'Экосистема футбола и governance',
+ lead:'Как зарабатывают и тратят клубы — и кто в Польше живёт за счёт продажи игроков.',
+ facts:1,
+ secs:[
+ ['Теория · пн, ср','',[
+  'Отчёт UEFA «European Club Finance and Investment Landscape» (февраль 2026) — на uefa.com',
+  'Отчёт Grant Thornton '+L('https://grantthornton.pl/publikacja/finansowa-ekstraklasa-sezon-2025-2026/','«Finansowa Ekstraklasa 2025/26»'),
+  'Kieran Maguire «The Price of Football» — главы о доходах и зарплатах']],
+ ['Практика · пт, вс','Таблица «кто в Экстраклассе и I lidze продаёт игроков, а кто покупает».',[
+  'Выбрать 10 клубов Экстраклассы и I ligi',
+  'Собрать продажи и покупки по Transfermarkt за 2 сезона',
+  'Таблица готова, по ней 3 вывода: кто продавец, кто покупатель']]],
+ crit:'Таблица продавцов и покупателей на 10 клубов.'},
+{t:'Досье на клубы, часть 1',g:'Блок 1',h:8,res:'Экосистема футбола и governance',
+ lead:'10 досье по одному шаблону: 4 клуба Экстраклассы, 3 — I ligi, 3 — II ligi. На этой неделе — шаблон и первые пять.',
+ secs:[
+ ['Что собрать по каждому клубу','',[]],
+ ['Подготовка','',[
+  'Шаблон досье в Notion со всеми полями ниже',
+  'Список из 10 клубов: 4 Экстраклассы, 3 I ligi, 3 II ligi']],
+ ['Досье · пт, вс','',['Досье 1','Досье 2','Досье 3','Досье 4','Досье 5']]],
+ info:['Владелец','Бюджет — финансовая отчётность бесплатно в '+L('https://ekrs.ms.gov.pl','eKRS'),'Спортивный директор и главный скаут (LinkedIn)','Структура академии','Политика по иностранцам и молодёжи','Контракты, истекающие летом 2027','Кому и за сколько продавали'],
+ crit:'Пять досье заполнены по одному шаблону.'},
+{t:'Досье на клубы, часть 2',g:'Блок 1',h:8,res:'Экосистема футбола и governance',
+ lead:'Добиваешь досье до десяти и делаешь выводы. Плюс первые контакты из досье.',
+ secs:[
+ ['Досье · пн, ср, пт','',['Досье 6','Досье 7','Досье 8','Досье 9','Досье 10']],
+ ['Выводы · вс','',[
+  'По каждому клубу — 3 вывода «что этому клубу нужно»',
+  'Проверка досье с Claude — промпт 2 «Проверка задания»',
+  'Тест из 10 вопросов по Блоку 1 — промпт 3']],
+ ['Нетворкинг блока','',[
+  '5 новых контактов в LinkedIn из досье: спортдиректора, скауты, координаторы академий']]],
+ crit:'10 досье по одному шаблону в Notion, по каждому — 3 вывода «что этому клубу нужно».'},
+{t:'Сессия 1 — Scouting and Football',g:'Сессия 1',s:1,h:12,res:'Управление игроком; технологии и данные',
+ lead:'Аналог семинара Рафаэлы Пименты в Монако: устройство клубов и скаутинга, поиск талантов, управление карьерой и игрок как человек. Итог — шаблон скаут-отчёта, 5 отчётов на реальных игроков и 1 план карьеры.',
+ secs:[
+ ['День 1 · пн — организация клубов, академий и скаутинга','',[
+  'Кто в клубе решает о трансфере: владелец, спортдиректор, главный тренер, скаутинг, аналитика',
+  'Как устроен скаутинговый отдел: сеть скаутов, видеоскаутинг, данные',
+  'Как работает академия: категории, переход в первую команду, аренды',
+  'Книга: Michael Calvin «The Nowhere Men» — работа скаутов изнутри']],
+ ['День 2 · ср — поиск талантов и данные','',[
+  'Позиционные профили: какие действия важны для позиции',
+  'Связка «данные → видео → характер»',
+  'Типичные ошибки: переоценка голов, недооценка контекста лиги',
+  'Christoph Biermann «Football Hackers» и YouTube-канал Friends of Tracking']],
+ ['День 3 · пт — управление карьерой и игрок как человек','',[
+  'Этапы карьеры: академия → первый профконтракт → первый трансфер → пик → завершение',
+  'Выбор клуба по минутам, а не по названию; аренды',
+  'Семья и окружение игрока, ментальное здоровье',
+  'Бесплатный курс FIFA Guardians — Safeguarding Essentials']],
+ ['Практика · вс 10:00–17:00','',[
+  'Схема «кто решает и через кого заходить» для 3 клубов из досье',
+  'Разговор или переписка со скаутом либо тренером академии: 5 вопросов о том, как выбирают игроков',
+  'Отсмотреть 2–3 матча Centralnej Ligi Juniorów U-19 или белорусской молодёжной лиги',
+  'Шаблон скаут-отчёта: профиль, сильные и слабые стороны, данные Sofascore/Transfermarkt, вывод A/B/C, уровень клуба',
+  'Скаут-отчёт 1','Скаут-отчёт 2','Скаут-отчёт 3','Скаут-отчёт 4','Скаут-отчёт 5',
+  'План карьеры на 3 года для игрока 18–21 года: уровень, цель, 3 варианта клуба, риски, вне поля (язык, образование, финансы)',
+  'Разбор с Claude — промпт 2 «Проверка задания»',
+  'Отправить результат человеку из клуба или агенту и попросить обратную связь']]],
+ crit:'Шаблон отчёта + 5 отчётов + 1 план карьеры.'},
+{t:'Агенты и статус игрока',g:'Блок 2',h:8,res:'Регламенты агентов, статус игроков, трансферы',
+ lead:'E-learning: регламенты, статус игроков, трансферы, этика. Уровень — понимание для работы, не зубрёжка к экзамену. Итог блока — чек-лист трансфера и разбор 3 реальных сделок.',
+ secs:[
+ ['FIFA Football Agent Regulations (FFAR)','',[
+  'Кто может оказывать агентские услуги — только лицензированный агент',
+  'Договор о представительстве',
+  'Двойное представительство и конфликт интересов',
+  'Работа с несовершеннолетними']],
+ ['Что действует сейчас','',[
+  'Потолки комиссий FFAR приостановлены по всему миру циркуляром FIFA 1873 (с 30.12.2023)',
+  'Суд ЕС в июле 2026 года потолки не отменил, а вернул оценку немецкому суду — '+L('https://www.sportadvocaten.be/en/fee-cap-football-agents-judgment/','разбор'),
+  'Регламент агентов PZPN приведён в соответствие с FFAR с 1.01.2024 — '+L('https://pzpn.pl/federacja/aktualnosci/2024-01-05/zmiany-regulaminu-agentow-pilkarskich-pzpn','pzpn.pl')]],
+ ['Статус игрока по RSTP FIFA','',[
+  'Любитель и профессионал',
+  'Регистрация и трансферные окна',
+  'Международный трансферный сертификат (ITC)']],
+ ['Практика · вс','',[
+  'Свой кейс: история ухода брата из «Динамо Минск» как разбор — какие пункты регламента сработали и почему']]],
+ crit:'Разбор случая брата — в портфель.'},
+{t:'Трансферы, компенсации, этика',g:'Блок 2',h:8,res:'Регламенты агентов, статус игроков, трансферы; этика',
+ lead:'Деньги, которые идут клубам за воспитание игрока, и правила, которые защищают игрока от агента.',
+ secs:[
+ ['RSTP','',[
+  'Стабильность контрактов, расторжение по уважительной причине',
+  'Компенсация за подготовку — возраст 12–21',
+  'Механизм солидарности: 5% суммы трансфера делятся между клубами, где игрок был в 12–23 года',
+  'Защита несовершеннолетних — ст. 19']],
+ ['Новый RSTP с 1.01.2027','Переписана ст. 17 о компенсации за разрыв контракта, изменён защищённый период.',[
+  'Обзор FIFA: '+L('https://legal.fifa.com/transfer-system/news/bureau-council-new-regulatory-framework-global-football-transfer-system-2027','новая трансферная система 2027'),
+  'Статья Off The Pitch: '+L('https://offthepitch.com/a/new-transfer-system-how-much-will-broken-contract-actually-cost-future','что меняет система 2027')]],
+ ['Польша: ekwiwalent za wyszkolenie','Uchwała PZPN V/88 с правками 2024 года. Для белорусов и поляков в 3–4 лигах это часто решающий вопрос.',[
+  'Когда ekwiwalent платится',
+  'Как считается: годы регистрации × коэффициент по возрасту × множитель по классу принимающего клуба — '+L('https://ksiegowosc.infor.pl/zus-kadry/wynagrodzenia/2979378,Jak-ustalic-wysokosc-ekwiwalentu-za-wyszkolenie-zawodnikow.html','infor.pl')]],
+ ['Этика','',[
+  'Интересы игрока выше комиссии',
+  'Не брать деньги с игрока за «устройство»',
+  'Честность с семьёй; несовершеннолетние — только через родителей',
+  'Прозрачность, если получаешь деньги от клуба']]],
+ crit:'Можешь объяснить солидарность, компенсацию за подготовку и ekwiwalent на примере.'},
+{t:'Разбор трансферов + Мастер-класс 1',g:'Блок 2',h:8,res:'Регламенты агентов, статус игроков, трансферы',
+ lead:'Три реальные сделки польских клубов, чек-лист трансфера и первый мастер-класс в воскресенье.',
+ warn:'<b>Граница без лицензии.</b> По FFAR агентские услуги оказывает только лицензированный агент, а нарушение может помешать получить лицензию. Перед любой реальной помощью игроку сверяйся с этим правилом.',
+ secs:[
+ ['3 реальных трансфера · пн, ср, пт','По каждой сделке: тип, сроки, кто получает солидарность и сколько (по годам и клубам), положена ли компенсация за подготовку, ekwiwalent — для внутреннего перехода.',[
+  'Выбрать 3 сделки с участием польских клубов',
+  'Сделка 1 — продажа за границу',
+  'Сделка 2 — покупка из ЦВЕ',
+  'Сделка 3 — переход свободного агента внутри Польши, с ekwiwalent',
+  'Чек-лист трансфера на 1 страницу: от первого интереса клуба до регистрации игрока',
+  'Тест из 10 вопросов по Блоку 2 — промпт 3']]],
+ mk:1,
+ crit:'3 разбора трансферов + чек-лист трансфера + тезисы мастер-класса 1.'},
+{t:'Сессия 2 — Football Business and Negotiations',g:'Сессия 2',s:1,h:12,res:'Переговоры; налоги, бюджет, финансовое планирование',
+ lead:'Аналог семинара Кристиана Раппа в Португалии: эффективные переговоры и базовый финансовый менеджмент — карьеры игрока и своего бизнеса. Итог — 4 разбора переговоров, финплан игрока и модель агентского бизнеса.',
+ secs:[
+ ['День 1 · пн — как вести переговоры','',[
+  'BATNA, интересы против позиций, якорение, уступки, работа с эмоциями',
+  'Chris Voss «Never Split the Difference»',
+  'Roger Fisher, William Ury «Getting to Yes»',
+  'Coursera: University of Michigan «Successful Negotiation: Essential Strategies and Skills» — в режиме аудита',
+  'Контракт игрока: зарплата, подъёмные, бонусы за матчи и голы, опции продления, клаузула выкупа, жильё',
+  'Трансфер: сумма, рассрочка, бонусы, процент с перепродажи (sell-on)']],
+ ['День 2 · ср — симуляции','Claude играет спортдиректора — <a href="#prompts">промпт 1</a>. После каждой — разбор: моя BATNA, их BATNA, мой якорь, уступки, что сделал бы иначе.',[
+  'Симуляция 1: продление контракта 20-летнего игрока клуба I ligi, которого зовут конкуренты',
+  'Симуляция 2: переход белоруса во II ligę, клуб упирается в ekwiwalent',
+  'Симуляция 3: трансфер — клуб платит меньше, ты добиваешься бонусов и sell-on',
+  'Симуляция 4: клуб вылетел — снижение зарплаты игроку или уход',
+  'Реальные переговоры вне футбола (работа, поставщик, аренда) с разбором по тому же шаблону']],
+ ['День 3 · пт — финансы игрока и агента','Ставки ryczałt для посредничества в налоговых интерпретациях различаются (встречаются 8,5% и 15%) — уточняй у księgowej, это не налоговая консультация.',[
+  'Игрок: брутто и нетто, формы договоров в польских лигах, бюджет, подушка безопасности, конец карьеры',
+  'Агент: модель дохода (процент от контракта или трансфера, оплата частями, сроки выплат), расходы, налоговая форма в Польше']],
+ ['Практика · вс 10:00–17:00','',[
+  'Финплан условного игрока: 15 000 зл. брутто в месяц на 3 года — нетто, бюджет, сколько отложить',
+  'Модель своего бизнеса 2027–2029: пессимистичный сценарий',
+  'Базовый сценарий',
+  'Оптимистичный сценарий',
+  'Отправить результат человеку из клуба или агенту и попросить обратную связь']]],
+ crit:'4 разбора симуляций + 1 разбор реальных переговоров + финплан игрока + модель бизнеса.'},
+{t:'Данные и технологии',g:'Блок 3',h:8,res:'Технологии, данные и статистика',
+ lead:'E-learning: данные, технологии, операционный и коммерческий менеджмент. Итог блока — рабочая CRM с базой игроков и своим перечнем услуг.',
+ secs:[
+ ['Теория · пн, ср','',[
+  'Sofascore — минуты, рейтинги, тепловые карты; Transfermarkt — контракты, стоимость, агенты',
+  'FBref — проверь, какие продвинутые метрики там сейчас доступны',
+  L('https://football-observatory.com','CIES Football Observatory')+' — бесплатные ежемесячные отчёты; '+L('https://github.com/statsbomb/open-data','StatsBomb Open Data'),
+  'Платные: Wyscout для частных лиц — по данным сторонних сайтов от €299 в год; TransferRoom — для клубов и агентов с лицензией',
+  'Michael Lewis «Moneyball» — как данные меняют решения об игроках']],
+ ['Практика · пт, вс','База игроков в Notion. Поля: позиция, год рождения, клуб, срок контракта, минуты, стоимость, есть ли агент, видео, категория A/B/C.',[
+  'База: первые 10 игроков (Польша U19–23)',
+  'База: 20 игроков (+ Беларусь)',
+  'База: 30 игроков (+ Чехия U19)',
+  'Сравнение «данные + видео» трёх игроков одной позиции']]],
+ crit:'30 игроков в базе и одно сравнение «данные + видео».'},
+{t:'Операционный и коммерческий менеджмент + Мастер-класс 2',g:'Блок 3',h:8,res:'Операционный, коммерческий и тайм-менеджмент',
+ lead:'Что именно продаёт агент, как устроено агентство и кто тебе нужен в команде. В воскресенье — второй мастер-класс.',
+ secs:[
+ ['Теория · пн, ср','',[
+  'Что агент продаёт: контракты, трансферы, карьерное планирование, коммерция, юридическая и бытовая поддержка',
+  'Как устроено агентство: агент, скаут, юрист, маркетинг',
+  'Как распределять время между поиском, отношениями и сделками']],
+ ['Практика · пт','',[
+  'Перечень услуг на 1 страницу: что делаешь сейчас как скаут/аналитик и что — после лицензии',
+  'Карта «кто мне нужен в команде»']]],
+ mk:2,
+ crit:'Перечень услуг + карта команды + тезисы мастер-класса 2.'},
+{t:'CRM и ритм работы',g:'Блок 3',h:8,res:'Операционный, коммерческий и тайм-менеджмент',
+ lead:'Собираешь всё в одну рабочую систему и готовишь материал к Сессии 3.',
+ secs:[
+ ['CRM в Notion из 4 таблиц','',[
+  'Игроки — статусы «наблюдаю / контакт / доверие»',
+  'Клубы — досье + потребности по позициям',
+  'Люди — дата последнего контакта',
+  'Рынок — трансферы ЦВЕ для анализа']],
+ ['Ритм','30 минут в воскресенье: обновить сроки контрактов и запланировать 5 касаний на неделю.',[
+  'Первый воскресный ритм проведён']],
+ ['Подготовка к Сессии 3','',[
+  'Выбрать 1 игрока Экстраклассы для аудита имиджа',
+  'Собрать его соцсети и упоминания в медиа',
+  'Тест из 10 вопросов по Блоку 3 — промпт 3']]],
+ crit:'CRM: 30 игроков, 10 клубов, контакты — работает.'},
+{t:'Сессия 3 — 360° Approach + финальная аттестация',g:'Сессия 3',s:1,h:12,res:'Управление игроком; этика',
+ lead:'Аналог семинара Романа Ди Соммы в Швейцарии: имидж игрока и спонсорство, коммуникационный воркшоп и симуляции, финальная аттестация. Здесь твой опыт performance-маркетинга — прямое преимущество.',
+ secs:[
+ ['День 1 · пн — имидж игрока и спонсорство','',[
+  'Права на изображение: как они делятся между игроком и клубом',
+  'Спонсорский контракт: эксклюзивность, срок, обязательства, пункт о репутации',
+  'Реальные спонсоры для игрока Экстраклассы и I ligi: местный бизнес, экипировка, бартер']],
+ ['День 2 · ср — коммуникация','',[
+  'Медиа-тренинг игрока: что говорить после матча, чего не публиковать',
+  'Кризисная коммуникация',
+  'Твой личный бренд: Instagram в формате «жизнь агента», LinkedIn на английском и польском']],
+ ['Практика · вс','',[
+  'Аудит соцсетей выбранного игрока',
+  'Карта из 10 потенциальных спонсоров',
+  'Черновик условий спонсорского контракта на 1 страницу',
+  'Симуляция: первый разговор с родителями игрока U19',
+  'Симуляция: кризис — игрок выложил неудачный пост про тренера',
+  'Питч игрока спортдиректору за 3 минуты — голосом или на запись',
+  'Пост: разбор трансфера',
+  'Пост: ekwiwalent простыми словами',
+  'Пост: что меняет RSTP 2027']],
+ ['День 3 · пт + вс — финальная аттестация','Баллы вносишь на странице <a href="#exam">Аттестация</a>.',[
+  'Часть 1. Тест: 40 вопросов по 8 результатам — нужно 32 и выше',
+  'Часть 2. Кейс-симуляция: оценка игрока → выбор клуба → переговоры → разговор с семьёй, 4 из 5 в каждом этапе',
+  'Часть 3. Защита портфеля: 10-минутная запись — кто ты как агент, твой рынок, что сделал за 13 недель']]],
+ crit:'Аудит имиджа + карта спонсоров, сданные три части аттестации и полный портфель.'}
+];
+
+const MK={
+1:{t:'Мастер-класс 1 — топ-агенты и руководители клубов',time:'14:00–18:00',
+ lead:'Как у UEFA: рассказы топ-агентов и футбольных руководителей + разбор кейсов. 2 часа слушаешь, 2 часа разбираешь кейсы письменно.',
+ secs:[['Слушать · 2 ч','',[
+  'Рафаэла Пимента, '+L('https://shows.acast.com/the-high-performance-podcast/episodes/rafaela-pimenta-the-super-agent-negotiating-deals-for-haalan','The High Performance Podcast E428')+' (июль 2026): игрок как человек, почему агентство держит не больше 40 клиентов, команда «360°»',
+  L('https://www.theagentsangle.com/2024/03/10/superagent-pimenta-tff-thefootballforum-barnett-retirement-sporting-director/','The Agents Angle')+', выпуск от 10.03.2024 с Пиментой — о регулировании агентов',
+  'Интервью спортивного директора клуба Экстраклассы № 1: как ищут игроков, как относятся к агентам',
+  'Интервью спортивного директора № 2']],
+  ['Кейсы · 2 ч','',[
+  'Холанд: «Боруссия» Дортмунд → «Манчестер Сити» (2022) — роль агентов, клаузула выкупа, почему выбран этот клуб',
+  'Дело Диарра: решение Суда ЕС от 4.10.2024 — что изменило для игроков и почему из-за него переписан RSTP 2027']]],
+ out:'По каждому выпуску и кейсу — 5 тезисов и 1 действие, которое ты внедришь в свою работу.'},
+2:{t:'Мастер-класс 2 — агенты других видов спорта и индустрий',time:'14:00–18:00',
+ lead:'Как у UEFA: опыт агентов из других видов спорта и менеджеров из музыки (в брошюре — NBA-агент Буна Ндиай и музыкальный менеджер Бен Моусон). Цель — взять в футбол то, что там работает лучше.',
+ secs:[['Слушать и читать · 2 ч','',[
+  'Rich Paul «Lucky Me» (2024) — как построить агентство с нуля без связей; хватит 2–3 глав или интервью на YouTube',
+  'Leigh Steinberg «Winning with Integrity» — NFL-агент о переговорах и этике',
+  'Публичное интервью Бена Моусона (TAP Music) или другого музыкального менеджера']],
+  ['Кейсы · 2 ч','',[
+  'NBA или NFL против футбола: лимиты комиссий профсоюзов игроков, роль маркетинга — факты проверь на сайтах NBPA и NFLPA',
+  'Модель «360°» в музыке: что из этого может делать агент игрока 3–4 лиги уже сейчас',
+  'Список «3 идеи из других индустрий, которые я применю»']]],
+ out:'5 тезисов и 1 действие по каждому источнику и кейсу; список «3 идеи из других индустрий».'}
+};
+
+const PF=[['Карта экосистемы Польши и Беларуси',[1]],['10 досье на клубы',[3,4]],['Шаблон скаут-отчёта + 5 отчётов',[5]],['План карьеры игрока',[5]],['Разбор случая брата + 3 разбора трансферов + чек-лист трансфера',[6,8]],['5 разборов переговоров',[9]],['Финплан игрока + модель своего бизнеса',[9]],['CRM: 30 игроков, 10 клубов, контакты',[10,12]],['Перечень услуг',[11]],['Аудит имиджа + карта спонсоров',[13]],['Тезисы обоих мастер-классов',[8,11]]];
+
+const OUT=[['Экосистема футбола и governance','Блок 1',[1,2,3,4]],['Управление игроком и его благополучие','Сессия 1 (день 3), Сессия 3',[5,13]],['Налоги, бюджет, финансовое планирование','Сессия 2 (день 3)',[9]],['Регламенты агентов, статус игроков, трансферы','Блок 2',[6,7,8]],['Технологии, данные и статистика','Сессия 1 (день 2), Блок 3',[5,10]],['Операционный, коммерческий и тайм-менеджмент','Блок 3',[11,12]],['Переговоры','Сессия 2 (дни 1–2)',[9]],['Этика профессии','Блок 2, Сессия 3',[7,13]]];
+
+const BOOKS=[['The Price of Football','Kieran Maguire','Блок 1'],['The Nowhere Men','Michael Calvin','Сессия 1'],['Football Hackers','Christoph Biermann','Сессия 1'],['Never Split the Difference','Chris Voss','Сессия 2'],['Getting to Yes','Roger Fisher, William Ury','Сессия 2'],['Moneyball','Michael Lewis','Блок 3'],['Lucky Me','Rich Paul','Мастер-класс 2'],['Winning with Integrity','Leigh Steinberg','Мастер-класс 2']];
+
+const PROMPTS=[
+['Симуляция переговоров','Сессия 2',`Ты — спортивный директор клуба [лига, бюджет]. У тебя есть скрытые лимиты и своя BATNA, не раскрывай их.
+Ситуация: [сценарий]. Я представляю игрока. Играй реалистично и жёстко, по одной реплике за раз.
+Когда я напишу «СТОП» — выйди из роли и разбери мои ошибки: якорь, уступки, что я упустил, оценка от 1 до 5.`],
+['Проверка задания','любой блок',`Проверь моё задание как преподаватель UEFA Player Agent Programme. Задание: [название из программы].
+Моя работа: [текст или файл]. Дай оценку от 1 до 5, 3 слабых места и что исправить. Факты, которые ты не можешь проверить, помечай.`],
+['Тест','конец блока и финал',`Составь тест из [10 / 40] вопросов по темам: [темы блока или все 8 результатов UEFA PAP].
+Вопросы — практические ситуации с рынка Польши и ЦВЕ. Задавай по одному, ответы и разбор — в конце.`],
+['Финальный кейс','Сессия 3',`Дай мне финальный кейс как на аттестации UEFA PAP: вымышленный игрок 19 лет из ЦВЕ, семья, 2 клуба с интересом.
+Этапы: оценка игрока → выбор клуба → переговоры с тобой в роли клуба → разговор с родителями.
+В конце оцени каждый этап от 1 до 5 и скажи, сдал ли я (порог — 4 в каждом этапе).`]];
+
+/* ids */
+const ALL=[];
+W.forEach((w,i)=>{w.n=i+1;w.ids=[];
+ w.secs.forEach((s,si)=>s[2]=s[2].map((t,ii)=>{const id=`w${w.n}-${si}-${ii}`;w.ids.push(id);ALL.push(id);return [id,t]}));
+ if(w.mk){const m=MK[w.mk];m.secs.forEach((s,si)=>s[2]=s[2].map((t,ii)=>{const id=`mk${w.mk}-${si}-${ii}`;w.ids.push(id);ALL.push(id);return [id,t]}))}
+});
+
+/* state */
+const KEY='pap-course-v1';
+let S={done:{},notes:{},att:{},net:{},cfg:{shift:0}};
+try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x)S=Object.assign(S,x)}catch(e){}
+const cache=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const pad=n=>String(n).padStart(2,'0');
+const fmt=d=>pad(d.getDate())+'.'+pad(d.getMonth()+1);
+const wStart=n=>new Date(2026,11,21+7*(n-1+(+S.cfg.shift||0)));
+const wEnd=n=>{const d=wStart(n);d.setDate(d.getDate()+6);return d};
+const range=n=>fmt(wStart(n))+'–'+fmt(wEnd(n));
+const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const curW=()=>{const df=Math.round((today()-wStart(1))/864e5);if(df<0)return 0;const n=Math.floor(df/7)+1;return n>13?14:n};
+const wDone=w=>w.ids.filter(id=>S.done[id]).length;
+const wPct=w=>w.ids.length?wDone(w)/w.ids.length:0;
+const bar=p=>`<span class="bar"><i style="width:${Math.round(p*100)}%"></i></span>`;
+const ck=(id,t)=>`<label class="it"><input type="checkbox" data-id="${id}"${S.done[id]?' checked':''}><span>${t}</span></label>`;
+
+/* db */
+let col=null,ready=false;const pend={},fly={};
+const setSync=t=>{$('#sync').textContent=t};
+const LOCAL='Прогресс хранится в этом браузере. Резервная копия — в разделе «Все заметки».';
+function save(id,data){cache();if(!col)return;pend[id]=data;if(ready)flush(id)}
+async function flush(id){
+ if(fly[id]||!(id in pend))return;
+ const d=pend[id];delete pend[id];fly[id]=1;setSync('Сохраняю…');
+ const put=()=>col.doc(id).set(d);
+ try{await put()}catch(e){
+  if(e&&e.code==='unavailable'){await new Promise(r=>setTimeout(r,700+Math.random()*900));try{await put()}catch(e2){fail(e2)}}else fail(e)}
+ fly[id]=0;
+ if(id in pend)flush(id);else if(!Object.values(fly).some(Boolean))setSync('Сохранено в аккаунте · '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}));
+}
+function fail(e){
+ if(e&&e.code==='quota_exceeded')setSync('Хранилище заполнено — изменения остаются только в этом браузере');
+ else setSync('Не удалось сохранить в аккаунт — изменения есть в этом браузере');
+}
+function apply(snap){
+ for(const d of snap.docs){
+  const id=d.id,v=d.data()||{};
+  if(id in pend||fly[id])continue;
+  if(id.startsWith('d-'))S.done[id.slice(2)]=!!v.v;
+  else if(id.startsWith('n-')){const k=id.slice(2),el=document.querySelector(`textarea[data-n="${k}"]`);if(el&&document.activeElement===el)continue;S.notes[k]=String(v.v??'')}
+  else if(id==='att'||id==='net'||id==='cfg')S[id]=Object.assign({},v);
+ }
+}
+async function boot(){
+ const use=window.claude?.use;
+ if(!use){setSync(LOCAL);return}
+ let db=null,user=null,uid=null;
+ try{[db,user]=await Promise.all([use('db'),use('user')]);uid=user?await user.id():null}catch(e){}
+ if(!db||!uid){setSync(LOCAL);return}
+ col=db.collection('data/users/'+uid);
+ const hadLocal=Object.keys(S.done).length+Object.keys(S.notes).length>0;
+ setSync('Подключаюсь к аккаунту…');
+ let tm=setTimeout(()=>setSync('Аккаунт пока не отвечает — показываю копию из браузера'),10000);
+ col.onSnapshot(snap=>{
+  apply(snap);
+  if(!snap.metadata.fromCache&&!ready){
+   ready=true;clearTimeout(tm);
+   if(snap.empty&&hadLocal){
+    for(const [k,v] of Object.entries(S.done))pend['d-'+k]={v:!!v};
+    for(const [k,v] of Object.entries(S.notes))if(v)pend['n-'+k]={v};
+    for(const k of ['att','net','cfg'])if(Object.keys(S[k]).length)pend[k]=S[k];
+   }
+   (async()=>{for(const k of Object.keys(pend))await flush(k)})();
+   if(!Object.keys(pend).length)setSync('Прогресс синхронизирован с аккаунтом');
+  }
+  cache();refresh();
+ },e=>{clearTimeout(tm);setSync('Связь с аккаунтом потеряна — изменения сохраняются в этом браузере');col=null});
+}
+
+/* render */
+function hero(){
+ const done=ALL.filter(id=>S.done[id]).length,p=ALL.length?done/ALL.length:0;
+ $('#pct').textContent=Math.round(p*100)+'%';
+ $('#tasks').textContent=done+' из '+ALL.length;
+ $('#hrs').textContent='≈ '+Math.round(W.reduce((a,w)=>a+w.h*wPct(w),0));
+ $('#pf').textContent=PF.filter((_,i)=>S.done['pf-'+i]).length+' из 11';
+ const c=curW();let h;
+ if(c===0){const d=Math.round((wStart(1)-today())/864e5);h=`Старт ${fmt(wStart(1))} — через ${d} дн. Начни с <a href="#w1">недели 1</a>.`}
+ else if(c>13)h=`Календарь программы завершён ${fmt(wEnd(13))}. Проверь <a href="#portfolio">портфель</a> и <a href="#exam">аттестацию</a>.`;
+ else{const w=W[c-1];h=`Сейчас неделя ${c} из 13 · ${range(c)}: <a href="#w${c}">${w.t}</a>`}
+ $('#now').innerHTML=h;
+ $('#strip').innerHTML=W.map(w=>{const m=w.s?'С'+w.g.slice(-1):(w.mk?'МК':'');
+  return `<a class="tile${w.s?' s':''}${c===w.n?' cur':''}" href="#w${w.n}" title="Неделя ${w.n}: ${esc(w.t)}"><span class="mk">${m}</span><span class="col"><span class="fill" style="height:${Math.round(wPct(w)*100)}%"></span></span><span class="n">${w.n}</span></a>`}).join('');
+}
+function side(){
+ const v=route();
+ const it=(h,nb,t,d,cls='')=>`<a class="nl ${cls}${v===h?' on':''}" href="#${h}"><span class="nb">${nb}</span><span class="nt">${t}</span>${d?`<span class="nd">${d}</span>`:''}<span class="lbl">${t}</span></a>`;
+ const wk=w=>`<a class="nl${w.s?' ses':''}${v==='w'+w.n?' on':''}" href="#w${w.n}"><span class="nb">${w.n}</span><span class="nt">${esc(w.t)}</span><span class="nd">${range(w.n)} ${bar(wPct(w))}</span></a>`;
+ $('#side').innerHTML=it('home','◉','Обзор курса','')+'<div class="sep"></div>'+W.map(wk).join('')+'<div class="sep"></div>'+
+  [['portfolio','✓','Портфель'],['exam','A','Аттестация'],['net','in','Нетворкинг'],['lib','≡','Библиотека'],['prompts','›','Промпты'],['notes','✎','Все заметки']].map(x=>it(x[0],x[1],x[2],'')).join('');
+}
+const notes=(k,title,ph)=>`<div class="card"><div class="nh"><h3>${title}</h3><span class="st" data-st="${k}"></span></div><p class="sub">Сохраняется автоматически.</p><textarea id="note-${k}" data-n="${k}" placeholder="${ph}">${esc(S.notes[k]||'')}</textarea></div>`;
+const secs=list=>list.map(s=>`<div class="card"><h3>${s[0]}</h3>${s[1]?`<p class="sub">${s[1]}</p>`:''}${s[2].map(x=>ck(x[0],x[1])).join('')}</div>`).join('');
+
+function vWeek(n){
+ const w=W[n-1],sched=w.s?RS:RG,mk=w.mk?MK[w.mk]:null;
+ const days=sched.map(d=>`<div class="day"><b>${d[0]}</b>${d[1]}<span>${d[2]}</span></div>`).join('')+(mk?`<div class="day mkd"><b>Вс ${fmt(wEnd(n))}</b>${mk.time}<span>${mk.t.split(' — ')[0]}</span></div>`:'');
+ const free=wStart(n)<new Date(2027,0,12)?'<p class="free">До 12.01 вторник и четверг свободны — их можно использовать как запас.</p>':'';
+ let body='';
+ w.secs.forEach((s,si)=>{
+  if(!s[2].length&&w.info){body+=`<div class="card"><h3>${s[0]}</h3><ul class="info">${w.info.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;return}
+  body+=secs([s]);
+  if(si===0&&w.facts)body+=facts();
+ });
+ if(mk)body+=`<div class="card mkc"><span class="chip s">Вс ${fmt(wEnd(n))}, ${mk.time}</span><h2 class="cond" style="font-size:30px;margin:10px 0 6px">${mk.t}</h2><p class="sub">${mk.lead}</p></div>`+secs(mk.secs)+`<div class="crit"><h3>Выход мастер-класса</h3>${mk.out}</div>`+notes('mk'+w.mk,'Тезисы мастер-класса '+w.mk,'Источник → 5 тезисов → 1 действие');
+ const pv=n>1?`<a class="btn" href="#w${n-1}">← Неделя ${n-1}</a>`:'<a class="btn" href="#home">← Обзор</a>';
+ const nx=n<13?`<a class="btn p" href="#w${n+1}">Неделя ${n+1} →</a>`:'<a class="btn p" href="#exam">Аттестация →</a>';
+ return `<div class="card vh"><span class="chip${w.s?' s':''}">${w.g} · неделя ${n} из 13</span><h2>${esc(w.t)}</h2>
+ <div class="meta"><span>${range(n)}</span><span>${w.h} ч</span><span>Результат UEFA: ${w.res}</span></div>
+ <p class="lead">${w.lead}</p>
+ <div class="wp">${bar(wPct(w))}<b data-wp="${n}">${wDone(w)}/${w.ids.length}</b></div>
+ <div class="days">${days}</div>${free}</div>
+ ${w.warn?`<div class="warn">${w.warn}</div>`:''}
+ ${body}
+ <div class="crit"><h3>Критерий недели</h3>${w.crit}</div>
+ ${notes('w'+n,'Заметки к уроку','Мысли, выводы, вопросы, ссылки…')}
+ <div class="pn">${pv}${nx}</div>`;
+}
+function facts(){
+ const r=[['Legia',290.5],['Lech',248.4],['Jagiellonia',169.7]];
+ return `<div class="card"><h3>Ориентир: Экстракласса 2025/26</h3><p class="sub">Выручка клубов — 1 587 млн зл., из них продажа игроков — 301 млн зл. (≈19%). Лидеры по выручке, млн зл.:</p>
+ <div class="facts">${r.map(x=>`<div class="fr"><span>${x[0]}</span>${bar(x[1]/300)}<b>${String(x[1]).replace('.',',')}</b></div>`).join('')}
+ <div class="fr"><span>Продажа игроков, вся лига</span>${bar(301/300)}<b>301</b></div></div>
+ <p class="src">Источник: Grant Thornton, «Finansowa Ekstraklasa 2025/26», по программе курса.</p></div>`;
+}
+function vHome(){
+ const c=curW(),w=c>=1&&c<=13?W[c-1]:W[0];
+ const shift=+S.cfg.shift||0;
+ return `<div class="card vh"><span class="chip s">${c>=1&&c<=13?'Сейчас':c===0?'Первый урок':'Последний урок'}</span><h2>Неделя ${w.n}: ${esc(w.t)}</h2>
+ <div class="meta"><span>${range(w.n)}</span><span>${w.h} ч</span><span>${w.g}</span></div>
+ <div class="wp">${bar(wPct(w))}<b>${wDone(w)}/${w.ids.length}</b></div>
+ <p style="margin:16px 0 0"><a class="btn p" href="#w${w.n}">Открыть урок</a></p></div>
+ <div class="card"><h3>Все уроки</h3><p class="sub">Сессии и мастер-классы стоят на тех же местах, что у UEFA: сессия 1 — 5-я неделя, МК 1 — 8-я, сессия 2 — 9-я, МК 2 — 11-я, сессия 3 с аттестацией — 13-я.</p>
+ <div>${W.map(x=>`<a class="wk${x.s?' ses':''}" href="#w${x.n}"><span class="nb">${x.n}</span><span>${esc(x.t)}<small>${range(x.n)} · ${x.g} · ${x.h} ч</small>${bar(wPct(x))}</span><em>${Math.round(wPct(x)*100)}%</em></a>`).join('')}</div></div>
+ <div class="card"><h3>Сдвиг календаря</h3><p class="sub">Если неделя сорвалась — сдвигай весь календарь на неделю, а не сжимай сессию.</p>
+ <div class="ctr"><button type="button" id="sh-" aria-label="Сдвинуть назад">−</button><b class="cond" style="font-size:22px;min-width:7em;text-align:center">${shift?(shift>0?'+':'')+shift+' нед.':'без сдвига'}</b><button type="button" id="sh+" aria-label="Сдвинуть вперёд">+</button></div>
+ <p class="sub" style="margin-top:10px">Финиш: ${fmt(wEnd(13))}.${wEnd(13).getFullYear()}</p></div>
+ <div class="card"><h3>8 результатов обучения UEFA PAP</h3><table class="stack"><thead><tr><th>Результат</th><th>Где в программе</th><th>Готово</th></tr></thead><tbody>
+ ${OUT.map(o=>{const ids=o[2].flatMap(n=>W[n-1].ids),p=ids.filter(i=>S.done[i]).length/ids.length;return `<tr><td>${o[0]}</td><td>${o[2].map(n=>`<a href="#w${n}">${o[1].includes('Сессия')&&W[n-1].s?W[n-1].g:'нед. '+n}</a>`).join(', ')}</td><td>${Math.round(p*100)}%</td></tr>`}).join('')}</tbody></table></div>
+ <div class="card"><h3>Недельный ритм</h3><p class="sub">Учёба в пн, ср, пт и вс; вт, чт и сб — тренировки и матч (с 12.01). Время — ориентир.</p>
+ <table class="stack"><thead><tr><th>День</th><th>Обычная неделя, 8 ч</th><th>Неделя сессии, 12 ч</th></tr></thead><tbody>
+ ${RG.map((r,i)=>`<tr><td><b>${r[0]}</b></td><td>${r[1]} — ${r[2]}</td><td>${RS[i][1]} — ${RS[i][2]}</td></tr>`).join('')}</tbody></table></div>
+ <div class="card"><h3>Чем курс отличается от UEFA PAP</h3><table class="stack"><thead><tr><th>Параметр</th><th>UEFA PAP</th><th>Эта программа</th></tr></thead><tbody>
+ ${[['Длительность','3 месяца','13 недель'],['Часы','100–120','≈ 116'],['Сессии','3 очных по 3 дня (Монако, Португалия, Швейцария)','3 интенсивные недели по 12 ч'],['Мастер-классы','2 онлайн по 4 ч','2 блока по 4 ч: интервью агентов + разбор кейсов'],['Между сессиями','e-learning + UEFA Academy Online','e-learning + Библиотека'],['Симуляции','воркшопы с экспертами','ролевые симуляции с Claude + реальные разговоры'],['Аттестация','финальная оценка, сертификат UEFA Academy','тест, кейс-симуляция, защита портфеля; сертификата нет'],['Цена','€7 900','бесплатно, книги — по желанию']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>
+ <p class="sub" style="margin-top:12px"><b>Честно о минусах:</b> нет сертификата UEFA, нет живых экспертов в аудитории и прямого нетворкинга с клубами через UEFA. Частично это закрывают мастер-классы и <a href="#net">нетворкинг</a>. Подготовка к экзамену FIFA сюда не входит.</p></div>`;
+}
+function vPortfolio(){
+ const n=PF.filter((_,i)=>S.done['pf-'+i]).length;
+ return `<div class="card vh"><span class="chip s">К финалу</span><h2>Портфель: ${n} из 11</h2><p class="lead">Каждый блок даёт готовый рабочий материал. Для защиты портфеля на аттестации все пункты должны быть готовы.</p><div class="wp">${bar(n/11)}<b>${n}/11</b></div></div>
+ <div class="card">${PF.map((p,i)=>ck('pf-'+i,`${p[0]} <span class="st">· ${p[1].map(w=>`<a href="#w${w}">нед. ${w}</a>`).join(', ')}</span>`)).join('')}</div>`;
+}
+function vExam(){
+ const a=S.att,num=k=>a[k]===''||a[k]==null?'':a[k];
+ const t=+a.test,tOk=a.test!==''&&a.test!=null&&t>=32;
+ const cs=['Оценка игрока','Выбор клуба','Переговоры с клубом','Разговор с семьёй'];
+ const cOk=cs.every((_,i)=>+a['c'+i]>=4);
+ const pfOk=PF.every((_,i)=>S.done['pf-'+i]);
+ const rec=!!S.done['w13-3-2'];
+ const all=tOk&&cOk&&pfOk&&rec;
+ const fld=(k,l,max,thr)=>`<div class="fld"><label for="att-${k}">${l}</label><span><input type="number" id="att-${k}" data-f="att.${k}" min="0" max="${max}" inputmode="numeric" value="${esc(num(k))}"> <span class="${+a[k]>=thr?'ok':'no'}" data-v="${k}">${a[k]===''||a[k]==null?'—':+a[k]>=thr?'сдано':'ниже порога'}</span></span></div>`;
+ return `<div class="card vh"><span class="chip s">Неделя 13 · пт + вс</span><h2>${all?'Аттестация сдана':'Финальная аттестация'}</h2><p class="lead">Три части: тест, кейс-симуляция и защита портфеля. Вноси баллы по ходу — статус обновится сам.</p></div>
+ <div class="grid2">
+ <div class="card"><h3>1. Тест</h3><p class="sub">40 вопросов по 8 результатам обучения, составляет Claude (<a href="#prompts">промпт 3</a>). Порог — 32 из 40.</p>${fld('test','Баллы из 40',40,32)}</div>
+ <div class="card"><h3>2. Кейс-симуляция</h3><p class="sub">Полный цикл по незнакомому кейсу (<a href="#prompts">промпт 4</a>). Порог — 4 из 5 в каждом этапе.</p>${cs.map((c,i)=>fld('c'+i,c+', из 5',5,4)).join('')}</div>
+ <div class="card"><h3>3. Защита портфеля</h3><p class="sub">10-минутная запись: кто ты как агент, твой рынок, что сделал за 13 недель.</p>
+ ${ck('w13-3-2','Запись защиты готова')}<p class="sub" style="margin-top:8px">Портфель: <a href="#portfolio">${PF.filter((_,i)=>S.done['pf-'+i]).length} из 11 пунктов</a> ${pfOk?'<span class="ok">готов</span>':''}</p></div>
+ <div class="card"><h3>Тесты по блокам</h3><p class="sub">10 вопросов в конце каждого блока, для себя.</p>${['b1','b2','b3'].map((k,i)=>fld(k,'Блок '+(i+1)+', из 10',10,8)).join('')}</div>
+ </div>`;
+}
+function vNet(){
+ const n=S.net,v=k=>+n[k]||0;
+ const C=[['c','Релевантные контакты',60,'LinkedIn: 5 новых в неделю — спортдиректора, скауты, координаторы академий из досье. В приглашении — конкретная польза, без просьб.'],['t','Разговоры с людьми из клубов',5,'Живые разговоры, а не переписка в один ход.'],['m','Матчи вживую',3,'1 матч в месяц в краковском регионе — молодёжные или нижние лиги, знакомство со скаутами и тренерами на трибуне.'],['f','Результаты отправлены на обратную связь',3,'После каждой сессии — досье, разбор или аудит одному человеку из клуба или агенту. Замена оценки экспертом.']];
+ return `<div class="card vh"><span class="chip s">Цель к концу программы</span><h2>Нетворкинг: ${v('c')} из 60 контактов</h2><p class="lead">UEFA даёт нетворкинг с экспертами, клубами и ассоциациями. Здесь то же строится самостоятельно: 60 релевантных контактов и 5 разговоров с людьми из клубов.</p></div>
+ <div class="grid2">${C.map(c=>`<div class="card"><h3>${c[1]}</h3><div class="kpi"><span data-k="${c[0]}">${v(c[0])}</span> <small>из ${c[2]}</small></div><div class="wp">${bar(Math.min(1,v(c[0])/c[2]))}</div><p class="sub" style="margin-top:10px">${c[3]}</p><div class="ctr"><button type="button" data-inc="${c[0]}" data-d="-1" aria-label="Минус">−</button><button type="button" data-inc="${c[0]}" data-d="1" aria-label="Плюс">+</button></div></div>`).join('')}</div>
+ <div class="card"><h3>Małopolski ZPN</h3><p class="sub" style="margin:0">В марте 2026 года проводил бесплатный вебинар для кандидатов в агенты — следи за аналогичными мероприятиями в 2027 году.</p></div>
+ <div class="card"><h3>Конференции после программы</h3><table class="stack"><thead><tr><th>Событие</th><th>Где</th><th>Когда</th><th>Для чего</th></tr></thead><tbody>
+ <tr><td>${L('https://footballforumhungary.hu/en/','Football Forum Hungary')}</td><td>Будапешт, Puskás Aréna</td><td>19–21.04.2027</td><td>спортдиректора, агенты и скауты ЦВЕ</td></tr>
+ <tr><td>${L('https://pass.eu.com/summit','PASS Summit')}</td><td>Краков</td><td>ноябрь, даты 2027 не объявлены</td><td>владельцы, спортдиректора, главные скауты; в 2026 году билет — €200 + VAT, распроданы</td></tr></tbody></table></div>
+ ${notes('net','Журнал контактов','Имя — клуб — роль — дата — о чём говорили — следующий шаг')}`;
+}
+function vLib(){
+ const g=[['Регламенты и официальные источники',[L('https://inside.fifa.com/transfer-system/agents/how-to-become-a-licenced-football-agent','FIFA: агенты и трансферная система'),L('https://legal.fifa.com/transfer-system/news/bureau-council-new-regulatory-framework-global-football-transfer-system-2027','FIFA: новая трансферная система 2027'),L('https://pzpn.pl/federacja/aktualnosci/2024-01-05/zmiany-regulaminu-agentow-pilkarskich-pzpn','PZPN: изменения регламента агентов (2024)'),L('https://ksiegowosc.infor.pl/zus-kadry/wynagrodzenia/2979378,Jak-ustalic-wysokosc-ekwiwalentu-za-wyszkolenie-zawodnikow.html','Ekwiwalent za wyszkolenie: как считается (infor.pl)'),L('https://www.sportadvocaten.be/en/fee-cap-football-agents-judgment/','Решение Суда ЕС по потолкам комиссий — разбор'),'FIFA Guardians — бесплатный курс Safeguarding Essentials']],
+ ['Рынок и финансы',[L('https://grantthornton.pl/publikacja/finansowa-ekstraklasa-sezon-2025-2026/','Grant Thornton: Finansowa Ekstraklasa 2025/26'),'UEFA: European Club Finance and Investment Landscape (февраль 2026) — на uefa.com',L('https://ekrs.ms.gov.pl','eKRS')+' — финансовая отчётность польских клубов',L('https://football-observatory.com','CIES Football Observatory'),L('https://offthepitch.com/a/new-transfer-system-how-much-will-broken-contract-actually-cost-future','Off The Pitch: что меняет трансферная система 2027')]],
+ ['Данные и скаутинг',['Sofascore, Transfermarkt, FBref',L('https://github.com/statsbomb/open-data','StatsBomb Open Data'),'YouTube: Friends of Tracking']],
+ ['Интервью',[L('https://shows.acast.com/the-high-performance-podcast/episodes/rafaela-pimenta-the-super-agent-negotiating-deals-for-haalan','Рафаэла Пимента, The High Performance Podcast E428'),L('https://www.theagentsangle.com/2024/03/10/superagent-pimenta-tff-thefootballforum-barnett-retirement-sporting-director/','Рафаэла Пимента, The Agents Angle (2024)')]]];
+ const nb=BOOKS.filter((_,i)=>S.done['bk-'+i]).length;
+ return `<div class="card vh"><span class="chip s">Аналог UEFA Academy Online</span><h2>Библиотека</h2><p class="lead">Регламенты, отчёты, данные и интервью — всё, на что ссылаются уроки.</p></div>
+ <div class="grid2">${g.map(x=>`<div class="card"><h3>${x[0]}</h3><ul class="lk">${x[1].map(l=>`<li>${l}</li>`).join('')}</ul></div>`).join('')}</div>
+ <div class="card"><div class="nh"><h3>Книги</h3><span class="st">прочитано ${nb} из 8</span></div>${BOOKS.map((b,i)=>ck('bk-'+i,`<b>${b[0]}</b> — ${b[1]} <span class="st">· ${b[2]}</span>`)).join('')}</div>`;
+}
+function vPrompts(){
+ return `<div class="card vh"><span class="chip s">Claude как преподаватель</span><h2>Промпты</h2><p class="lead">Вместо экспертов на семинарах — 4 готовых запроса. Копируй в новый чат и подставляй своё.</p></div>
+ ${PROMPTS.map((p,i)=>`<div class="card"><div class="nh"><h3>${i+1}. ${p[0]} <span class="st">· ${p[1]}</span></h3><button class="btn" type="button" data-copy="${i}">Копировать</button></div><pre id="pr-${i}">${esc(p[2])}</pre></div>`).join('')}`;
+}
+function vNotes(){
+ const ks=[...W.map(w=>['w'+w.n,'Неделя '+w.n+': '+w.t,'#w'+w.n]),['mk1','Мастер-класс 1','#w8'],['mk2','Мастер-класс 2','#w11'],['net','Журнал контактов','#net']];
+ const has=ks.filter(k=>(S.notes[k[0]]||'').trim());
+ return `<div class="card vh"><span class="chip s">Конспект</span><h2>Все заметки</h2><p class="lead">Общий блокнот и заметки ко всем урокам в одном месте.</p><p style="margin:14px 0 0"><button class="btn p" type="button" id="cpall">Скопировать все заметки</button> <span class="st" id="cpst"></span></p></div>
+ <div class="card"><h3>Резервная копия и перенос</h3><p class="sub">Галочки, заметки, баллы, счётчики и сдвиг календаря одним текстом. Сохраняй копию раз в неделю и переноси её в другой браузер или на другое устройство.</p>
+ <div class="bk">${window.claude?'':'<button class="btn p" type="button" id="bdl">Скачать файл</button>'}<button class="btn${window.claude?' p':''}" type="button" id="bcp">Скопировать копию</button></div>
+ <label class="sub" for="bimp" style="display:block;margin:14px 0 6px">Загрузить копию: вставь текст или выбери файл. Текущий прогресс в этом браузере заменится.</label>
+ <textarea class="imp" id="bimp" placeholder="Вставь сюда текст резервной копии"></textarea>
+ <div class="bk"><button class="btn" type="button" id="bload">Загрузить из текста</button><label class="btn" for="bfile">Выбрать файл</label><input type="file" id="bfile" accept=".json,application/json,text/plain" hidden><button class="btn" type="button" id="bundo" hidden>Отменить загрузку</button></div>
+ <p class="st" id="bst"></p></div>
+ ${notes('gen','Общий блокнот','Идеи, вопросы к агентам, планы…')}
+ ${has.length?has.map(k=>`<div class="card"><div class="nh"><h3><a href="${k[2]}">${esc(k[1])}</a></h3></div><p class="np" data-np="${k[0]}"></p></div>`).join(''):'<div class="card"><p class="sub" style="margin:0">Заметок к урокам пока нет — они появятся здесь, как только напишешь первую.</p></div>'}`;
+}
+
+const VIEWS=['home','portfolio','exam','net','lib','prompts','notes'];
+function route(){const h=location.hash.slice(1);if(/^w([1-9]|1[0-3])$/.test(h)||VIEWS.includes(h))return h;return 'home'}
+function render(top){
+ const r=route();
+ $('#view').innerHTML=r[0]==='w'&&r!=='w'?vWeek(+r.slice(1)):({home:vHome,portfolio:vPortfolio,exam:vExam,net:vNet,lib:vLib,prompts:vPrompts,notes:vNotes}[r])();
+ document.querySelectorAll('[data-np]').forEach(el=>el.textContent=S.notes[el.dataset.np]||'');
+ hero();side();
+ if(window.innerWidth<900)$('#side').scrollLeft=($('#side .on')?.offsetLeft||0)-16;
+ if(top)$('#view').scrollIntoView({block:'start'});
+}
+/* patch in place after remote data */
+function refresh(){
+ hero();side();
+ const r=route(),a=document.activeElement;
+ if(a&&a.matches('textarea,input[type=number]')){
+  document.querySelectorAll('[data-id]').forEach(el=>el.checked=!!S.done[el.dataset.id]);
+  document.querySelectorAll('textarea[data-n]').forEach(el=>{if(el!==a)el.value=S.notes[el.dataset.n]||''});
+  return;
+ }
+ const y=window.scrollY;render(false);window.scrollTo(0,y);
+}
+
+/* backup */
+const today2=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const dump=()=>JSON.stringify({app:'pap-course',v:1,saved:new Date().toISOString(),...S});
+const okKey=k=>/^[A-Za-z0-9_-]{1,40}$/.test(k);
+const num=v=>v===''||v==null||!isFinite(+v)?'':+v;
+function clean(x){
+ if(!x||typeof x!=='object'||!x.done||typeof x.done!=='object')throw 0;
+ const o={done:{},notes:{},att:{},net:{},cfg:{shift:0}};
+ for(const [k,v] of Object.entries(x.done))if(okKey(k))o.done[k]=!!v;
+ for(const [k,v] of Object.entries(x.notes||{}))if(okKey(k))o.notes[k]=String(v??'').slice(0,200000);
+ for(const g of ['att','net'])for(const [k,v] of Object.entries(x[g]||{}))if(okKey(k))o[g][k]=num(v);
+ o.cfg.shift=Math.max(-4,Math.min(8,Math.round(+(x.cfg||{}).shift||0)));
+ return o;
+}
+let prev=null;
+async function load(txt){
+ let o;try{o=clean(JSON.parse(txt))}catch(_){$('#bst').textContent='Это не похоже на резервную копию курса — проверь текст или файл.';return}
+ prev=JSON.parse(JSON.stringify(S));await replaceAll(o);
+ const b=$('#bundo');if(b)b.hidden=false;
+}
+async function replaceAll(o){
+ const ch=[];
+ const ks=new Set([...Object.keys(S.done),...Object.keys(o.done)]);
+ for(const k of ks)if(!!S.done[k]!==!!o.done[k])ch.push(['d-'+k,{v:!!o.done[k]}]);
+ const ns=new Set([...Object.keys(S.notes),...Object.keys(o.notes)]);
+ for(const k of ns)if((S.notes[k]||'')!==(o.notes[k]||''))ch.push(['n-'+k,{v:o.notes[k]||''}]);
+ for(const g of ['att','net','cfg'])if(JSON.stringify(S[g])!==JSON.stringify(o[g]))ch.push([g,o[g]]);
+ S=o;cache();render(false);
+ const st=$('#bst');if(st)st.textContent='Загружено. Изменений: '+ch.length+(col?' — сохраняю в аккаунт…':'.');
+ if(col){for(const [id,d] of ch){pend[id]=d;if(ready)await flush(id)}if(st&&ready)st.textContent='Загружено и сохранено. Изменений: '+ch.length+'.'}
+}
+
+/* events */
+document.addEventListener('change',e=>{
+ const el=e.target;
+ if(el.matches('input[data-id]')){
+  const id=el.dataset.id;S.done[id]=el.checked;save('d-'+id,{v:el.checked});
+  const y=window.scrollY;
+  if(route()==='exam'||route()==='portfolio'||route()==='lib'){render(false);window.scrollTo(0,y)}
+  else{hero();side();const n=route();if(n[0]==='w'){const w=W[+n.slice(1)-1];const b=document.querySelector('.vh .wp');if(b)b.innerHTML=bar(wPct(w))+`<b>${wDone(w)}/${w.ids.length}</b>`}}
+ }
+});
+const tmr={};
+document.addEventListener('input',e=>{
+ const el=e.target;
+ if(el.matches('textarea[data-n]')){
+  const k=el.dataset.n;S.notes[k]=el.value;cache();
+  const st=document.querySelector(`[data-st="${k}"]`);if(st)st.textContent='Печатаю…';
+  clearTimeout(tmr[k]);tmr[k]=setTimeout(()=>{save('n-'+k,{v:el.value});if(st)st.textContent='Сохранено '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})},700);
+ }
+ if(el.matches('input[data-f]')){
+  const [g,k]=el.dataset.f.split('.');const v=el.value===''?'':Math.max(0,Math.min(+el.max||99,Math.round(+el.value)));
+  S[g]=Object.assign({},S[g],{[k]:v});cache();
+  clearTimeout(tmr[g]);tmr[g]=setTimeout(()=>save(g,S[g]),600);
+  const thr=k==='test'?32:k[0]==='b'?8:4,o=document.querySelector(`[data-v="${k}"]`);
+  if(o){o.textContent=v===''?'—':v>=thr?'сдано':'ниже порога';o.className=v!==''&&v>=thr?'ok':'no'}
+ }
+});
+document.addEventListener('focusout',e=>{if(e.target.matches('input[data-f]')&&route()==='exam'){const y=window.scrollY;setTimeout(()=>{if(!document.activeElement?.matches('input[data-f]')){render(false);window.scrollTo(0,y)}},50)}});
+document.addEventListener('change',e=>{
+ if(e.target.id!=='bfile')return;const f=e.target.files[0];if(!f)return;
+ const r=new FileReader();r.onload=()=>load(String(r.result));r.readAsText(f);e.target.value='';
+});
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='bdl'){try{const u=URL.createObjectURL(new Blob([dump()],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='pap-course-backup-'+today2()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);$('#bst').textContent='Файл скачивается. Если ничего не произошло — нажми «Скопировать копию».'}catch(_){$('#bst').textContent='Скачать не получилось — нажми «Скопировать копию».'}}
+ if(b.id==='bcp'){try{await navigator.clipboard.writeText(dump());$('#bst').textContent='Копия в буфере обмена — вставь её в заметку или письмо себе.'}catch(_){const t=$('#bimp');t.value=dump();t.select();$('#bst').textContent='Текст копии выделен в поле выше — скопируй его вручную.'}}
+ if(b.id==='bload')load($('#bimp').value);
+ if(b.id==='bundo'&&prev){const p=prev;prev=null;await replaceAll(clean(p));$('#bst').textContent='Загрузка отменена, прежний прогресс возвращён.'}
+ if(b.dataset.inc){const k=b.dataset.inc;S.net=Object.assign({},S.net,{[k]:Math.max(0,(+S.net[k]||0)+(+b.dataset.d))});save('net',S.net);const y=window.scrollY;render(false);window.scrollTo(0,y)}
+ if(b.id==='sh-'||b.id==='sh+'){S.cfg=Object.assign({},S.cfg,{shift:Math.max(-4,Math.min(8,(+S.cfg.shift||0)+(b.id==='sh+'?1:-1)))});save('cfg',S.cfg);const y=window.scrollY;render(false);window.scrollTo(0,y)}
+ if(b.dataset.copy!=null){const t=PROMPTS[+b.dataset.copy][2];try{await navigator.clipboard.writeText(t);b.textContent='Скопировано'}catch(_){const p=$('#pr-'+b.dataset.copy);const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Выделено — скопируй вручную'}setTimeout(()=>b.textContent='Копировать',2000)}
+ if(b.id==='cpall'){
+  const parts=[['gen','Общий блокнот'],...W.map(w=>['w'+w.n,'Неделя '+w.n+': '+w.t]),['mk1','Мастер-класс 1'],['mk2','Мастер-класс 2'],['net','Журнал контактов']].filter(k=>(S.notes[k[0]]||'').trim()).map(k=>'## '+k[1]+'\n\n'+S.notes[k[0]].trim());
+  const txt='# Заметки — курс агента UEFA PAP\n\n'+parts.join('\n\n');
+  try{await navigator.clipboard.writeText(txt);$('#cpst').textContent='Скопировано: '+parts.length+' разделов'}catch(_){$('#cpst').textContent='Браузер не дал скопировать — выдели текст вручную'}
+ }
+});
+window.addEventListener('hashchange',()=>render(true));
+render(false);
+boot();
+}
+</script>
+</body>
+</html>
