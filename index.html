@@ -155,6 +155,7 @@ textarea.imp{min-height:90px;font-size:14px}
 .dl{display:grid;gap:0}.dl div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line)}.dl div:first-child{border-top:0}.dl b{font:700 17px 'Roboto Condensed',Arial,sans-serif}.dl .past{opacity:.5}
 .lf label{display:block;margin:14px 0 6px;font-weight:600;font-size:15px}
 .lf input{width:100%;max-width:440px;font:16px Inter,system-ui,sans-serif;min-height:48px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.gated header,.gated aside{display:none}.gated .main{grid-template-columns:minmax(0,1fr);max-width:460px;padding-top:max(10vh,24px)}
 .lnk{background:none;border:0;color:var(--acc);text-decoration:underline;text-underline-offset:2px;padding:10px 4px;font:inherit;cursor:pointer}
 .lk{margin:0;padding-left:18px}.lk li{margin:6px 0}
 .np{white-space:pre-wrap;font-size:15px;color:var(--ink);margin:6px 0 0;max-height:12em;overflow:auto}
@@ -732,7 +733,7 @@ async function onSession(ses){
  if(gate==='newpass')return;
  if(id&&id===curUid)return;curUid=id;
  if(!id){uid=null;email='';KEY=ANON;S=loadLocal(ANON);let sk=false;try{sk=localStorage.getItem('pap-skip')==='1'}catch(e){}
-  gate=sk?null:'login';setSync(sk?LOCAL:'Войди, чтобы прогресс хранился в облаке');render(false);acct();return}
+  gate=sk?null:'login';setSync(sk?LOCAL:'');render(false);acct();return}
  uid=id;email=ses.user.email||'';KEY='pap-course-u-'+uid;const local=loadLocal(KEY);
  gate='wait';render(false);acct();
  let r=null;
@@ -745,10 +746,9 @@ function vGate(){
  if(gate==='wait')return `<div class="card vh"><h2>Загружаю твой прогресс…</h2><p class="lead">Секунду — забираю отметки и заметки из облака.</p></div>`;
  if(gate==='migrate')return `<div class="card vh"><span class="chip s">Первый вход</span><h2>Перенести прогресс с этого устройства?</h2><p class="lead">На этом устройстве есть прогресс без входа: ${countOf(migr.anon)} отметок и заметок. Перенести его в аккаунт <b id="memail"></b>? Если это не твой прогресс (например, устройство общее), начни с нуля.</p><div class="bk"><button class="btn p" type="button" id="myes">Перенести</button><button class="btn" type="button" id="mno">Начать с нуля</button></div></div>`;
  if(gate==='newpass')return `<div class="card vh"><span class="chip s">Новый пароль</span><h2>Придумай новый пароль</h2><form id="npf" class="lf"><label for="np">Новый пароль, минимум 6 символов</label><input id="np" type="password" autocomplete="new-password" minlength="6" required><div class="bk"><button class="btn p" type="submit">Сохранить пароль</button></div><p class="st" id="nst"></p></form></div>`;
- return `<div class="card vh"><span class="chip s">Вход</span><h2>Твой прогресс — в облаке</h2><p class="lead">У каждого свой аккаунт. Отметки, заметки и баллы хранятся в облаке и одинаковы на телефоне и компьютере. Чужой прогресс не виден.</p>
- <form id="lf" class="lf"><label for="le">Почта</label><input id="le" type="email" autocomplete="email" required><label for="lp">Пароль, минимум 6 символов</label><input id="lp" type="password" autocomplete="current-password" minlength="6" required>
- <div class="bk"><button class="btn p" type="submit">Войти</button><button class="btn" type="button" id="lup">Создать аккаунт</button><button class="btn" type="button" id="lrs">Забыл пароль</button></div><p class="st" id="lst" aria-live="polite"></p></form>
- <p class="sub" style="margin-top:12px"><button class="lnk" type="button" id="lskip">Продолжить без входа</button> — прогресс будет только на этом устройстве.</p></div>`;
+ return `<div class="card vh"><h2>Вход</h2>
+ <form id="lf" class="lf"><label for="le">Почта</label><input id="le" type="email" autocomplete="email" required><label for="lp">Пароль</label><input id="lp" type="password" autocomplete="current-password" minlength="6" required>
+ <div class="bk"><button class="btn p" type="submit">Войти</button><button class="btn" type="button" id="lup">Создать аккаунт</button><button class="btn" type="button" id="lrs">Забыл пароль</button></div><p class="st" id="lst" aria-live="polite"></p></form></div>`;
 }
 const ruErr=e=>{const m=String(e?.message||e||'');
  if(/Invalid login/i.test(m))return 'Неверная почта или пароль.';if(/not confirmed/i.test(m))return 'Сначала подтверди почту — ссылка в письме.';
@@ -949,6 +949,7 @@ const VIEWS=['home','portfolio','exam','net','templates','lib','prompts','notes'
 function route(){const h=location.hash.slice(1);if(/^w([1-9]|1[0-3])$/.test(h)||VIEWS.includes(h))return h;return 'home'}
 function render(top){
  const r=route();
+ document.body.classList.toggle('gated',!!gate);
  if(gate){$('#view').innerHTML=vGate();const me=$('#memail');if(me)me.textContent=email;hero();side();return}
  $('#view').innerHTML=r[0]==='w'&&r!=='w'?vWeek(+r.slice(1)):({home:vHome,templates:vTemplates,portfolio:vPortfolio,exam:vExam,net:vNet,lib:vLib,prompts:vPrompts,notes:vNotes}[r])();
  document.querySelectorAll('[data-np]').forEach(el=>el.textContent=S.notes[el.dataset.np]||'');
